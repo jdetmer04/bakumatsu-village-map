@@ -26,14 +26,8 @@ $PY scripts/12_enrich.py
 [ -s data/interim/gun_jawiki_titles.csv ] || $PY scripts/17_fetch_jawiki_gun.py
 $PY scripts/16_names_en.py   # English names (reads scripts/names_en_manual.json, names_llm_out_*.csv, lord_*.csv)
 
-# Region: Musashi (frame bbox, focus province, EPSG:6677)
-[ -s data/interim/dem_musashi_z12_3857.tif ] || \
-  $PY scripts/06_fetch_gsi_dem.py 12 138.55 35.15 140.15 36.45 data/raw/gsi_dem_png/z12 data/interim/dem_musashi_z12_3857.tif
-$PY scripts/07_region_layers.py 武蔵 138.6 35.2 140.1 36.4 6677 data/processed/musashi.gpkg
-$PY scripts/08_render_region.py data/processed/musashi.gpkg data/interim/dem_musashi_z12_3857.tif renders/musashi_v4
-$PY scripts/14_build_web.py data/processed/musashi.gpkg data/interim/dem_musashi_z12_3857.tif 武蔵 web/musashi
-$PY scripts/15_assemble_page.py web/musashi
-ln -sf region.pmtiles web/musashi/region.pmtiles.wasm
+# The Musashi demo (06, 07, 08, 14 for web/musashi) was retired on 2026-12-01: the national map holds all of its
+# villages with identical holder data. Its commands are in docs/PIPELINE.md, "Region stages", to run by hand.
 
 # National web map (relief/land mask first: 20 needs data/interim/dem_land.gpkg)
 [ -s web/japan/relief.pmtiles ] || $PY scripts/21_relief.py web/japan/relief.pmtiles

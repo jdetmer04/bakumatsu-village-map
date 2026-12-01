@@ -61,7 +61,21 @@ Shareable links: the URL hash always describes what is on screen, `#map=zoom/lat
 entity ID>` (any part optional). A link with `v` but no `map` flies to the village; one with only `e` frames that
 holder's land.
 
-## Region stages (Musashi so far)
+## Region stages (Musashi so far; retired 2026-12-01)
+
+No longer run by `run_pipeline.sh`: the national map contains all 2,257 Musashi units with identical holder data. The
+scripts still work, for a static print-style render (08) or a single-region page (14). Musashi's commands:
+
+```bash
+PY=".venv/bin/python -I"
+$PY scripts/06_fetch_gsi_dem.py 12 138.55 35.15 140.15 36.45 data/raw/gsi_dem_png/z12 data/interim/dem_musashi_z12_3857.tif
+$PY scripts/07_region_layers.py 武蔵 138.6 35.2 140.1 36.4 6677 data/processed/musashi.gpkg
+$PY scripts/08_render_region.py data/processed/musashi.gpkg data/interim/dem_musashi_z12_3857.tif renders/musashi_v4
+$PY scripts/14_build_web.py data/processed/musashi.gpkg data/interim/dem_musashi_z12_3857.tif 武蔵 web/musashi
+$PY scripts/15_assemble_page.py web/musashi && ln -sf region.pmtiles web/musashi/region.pmtiles.wasm
+```
+
+The Musashi page template was not updated after retirement (e.g. it lacks the tax-exempt koku label).
 
 | # | Script | Writes | What it decides |
 |---|---|---|---|

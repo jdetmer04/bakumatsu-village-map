@@ -13,8 +13,8 @@ Who held each village in Japan on **Keiō 4, 1st month, 1st day (慶応4年1月1
 | Lord on 25 Jan 1868 | 240/263 domains, with source and confidence per row |
 | English names | All provinces, 632/633 districts, all domains, houses and lords; all 12,907 holder names (model readings, marked ≈) |
 | National holder check | 97.7% of 27,683 villages agree with the 「幕末の知行」 tables in jawiki district articles |
-| Musashi static render | `renders/musashi_v4.png` / `.svg` |
-| Musashi web demo | `web/musashi/`, published as a private Artifact, in English and Japanese |
+| Musashi static render | `renders/musashi_v4.png` / `.svg`. Retired from the pipeline 2026-12-01 (scripts kept, see [PIPELINE](docs/PIPELINE.md#region-stages-musashi-so-far-retired-2026-12-01)) |
+| Musashi web demo | Retired 2026-12-01: the national map contains all of it. `web/musashi/` and a private Artifact remain |
 | National web map | `web/japan/`: built, previewed locally, not yet hosted. Rekihaku has agreed to public release (2026-11-30). See [PIPELINE](docs/PIPELINE.md#national-web-map) |
 
 ## Documentation
@@ -49,7 +49,7 @@ data/processed/          the data model (CSV) and per-region layer GeoPackages
 scripts/                 numbered pipeline steps + run_pipeline.sh
 renders/                 static maps (PNG/SVG) and diagnostics
 web/vendor/              MapLibre stylesheet, inlined into pages at build time
-web/musashi/             the Musashi demo: page template, assembled page, tiles, hillshade, details
+web/musashi/             the retired Musashi demo (page template; build outputs are not committed)
 web/japan/               the national map: page template; build outputs (tiles, relief, details, search) are not committed
 mapdata_from_chronicle/  older downloads from a separate project; only the ETOPO tif is relevant
 ```
@@ -77,13 +77,13 @@ openpyxl, requests, lxml, pykakasi, mapbox-vector-tile, pmtiles and mercantile (
 scripts/run_pipeline.sh
 ```
 
-To view the web maps locally (equivalent `japan-web` and `musashi-web` entries are in `.claude/launch.json`):
+To view the web map locally (an equivalent `japan-web` entry is in `.claude/launch.json`):
 
 ```bash
 python3 scripts/serve.py web/japan 8766
 ```
 
-Then open <http://localhost:8766/preview.html> (Musashi: `web/musashi`, port 8765). The national build needs about
+Then open <http://localhost:8766/preview.html>. The national build needs about
 6 GB of free memory for `20_national_layers.py`, so close heavy apps first.
 
 ## Credits and licences
