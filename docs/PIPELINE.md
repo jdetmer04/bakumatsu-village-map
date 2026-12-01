@@ -49,10 +49,11 @@ skipped by `run_pipeline.sh` once their outputs exist.
 | 21 | `21_relief.py <relief.pmtiles> [--fetch-only \| --mask-only]` | `web/japan/relief.pmtiles`, `data/interim/dem_land.gpkg` | Fetches GSI 標高タイル z5–11 over Japan, descending only into tiles with land (4 connections, ≥0.2 s apart each). Hillshade per zoom from that zoom's own DEM (zoom-scaled exaggeration), WebP, transparent over sea. Land mask from z10: tiles' "no data" = sea; lakes (an exactly flat surface over ≥30 pixels) are removed |
 | 20 | `20_national_layers.py <out.gpkg>` | `data/processed/japan.gpkg` | National counterpart of 07. Provinces as of 1868-01 (陸奥 and 出羽 merged back from the Meiji split, which is kept as layer `meiji`). `outside` = DEM land not covered by any MAFF settlement (opened by 300 m, ≥1 km²): city cores, Ezo, Ryukyu. Needs 21's mask |
 | 22 | `22_build_national_web.py <japan.gpkg> <out_dir>` | `japan.pmtiles`, `details/K##.json`, `entities.json`, `search.json`, `meta.json`, `fonts/` | Colours: each domain a shade of its status family (tozama ochre/olive, fudai blue, shinpan gold) by greedy graph colouring, so domains within 2 km of each other in the same family differ. Villages carry `hs` (all fief holders) so any holder can be highlighted with one style expression. Click details sharded by province |
-| 15 | `15_assemble_page.py web/japan` | `index.html`, `preview.html` | As for Musashi |
+| 15 | `15_assemble_page.py web/japan [--tiles-base URL]` | `index.html`, `preview.html` | As for Musashi. `--tiles-base` points the page at `japan.pmtiles` and `relief.pmtiles` stored elsewhere (e.g. an R2 bucket, which needs a CORS rule allowing GET with a `Range` header from the site's origin); by default they sit beside the page |
 
 Preview: `python3 scripts/serve.py web/japan 8766` and open `/preview.html` (the page reads tiles with HTTP range
-requests, which `serve.py` supports). Labels for castles, districts and villages are map text layers with self-hosted
+requests, which `serve.py` supports). To rehearse tiles on a separate host, build with
+`--tiles-base http://localhost:8768` and also run `serve.py web/japan 8768 --cors` (`japan-tiles-cors` in `.claude/launch.json`). Labels for castles, districts and villages are map text layers with self-hosted
 Noto Sans glyphs for Latin; kanji and kana are drawn with the viewer's own fonts (`localIdeographFontFamily`). Province,
 city and region names are DOM labels so they can use the serif display face.
 

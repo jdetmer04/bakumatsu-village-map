@@ -2,7 +2,9 @@
 
 Python's built-in `http.server` ignores Range headers and always sends the whole file. That is fine for the Musashi
 demo (it downloads its 4 MB tile file once) but not for a national PMTiles file, which the map reads in small slices.
-Usage: serve.py <dir> [port]     (default port 8000; binds to localhost only)
+--cors lets pages on other origins read the files, as an R2 bucket with a CORS rule does; use it to test a page built
+with `15_assemble_page.py --tiles-base` against a second local server holding the tiles.
+Usage: serve.py <dir> [port] [--cors]     (default port 8000; binds to localhost only)
 """
 import functools, os, re, sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -13,6 +15,20 @@ class RangeHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".html": "text/html; charset=utf-8",
                       ".json": "application/json; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                       ".css": "text/css; charset=utf-8"}
+    cors = False
+
+    def end_headers(self):
+        if self.cors:
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Expose-Headers", "Content-Range, Content-Length, ETag")
+        super().end_headers()
+
+    def do_OPTIONS(self):   # CORS preflight (a Range header can trigger one)
+        self.send_response(204)
+        if self.cors:
+            self.send_header("Access-Control-Allow-Methods", "GET, HEAD")
+            self.send_header("Access-Control-Allow-Headers", "Range, If-Match")
+        self.end_headers()
 
     def do_GET(self):
         # "/" opens the full local page (preview.html), not the bare index.html fragment
@@ -49,6 +65,8 @@ class RangeHandler(SimpleHTTPRequestHandler):
             dst.write(chunk); n -= len(chunk)
 
 if __name__ == "__main__":
-    d, port = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8000
-    print(f"http://localhost:{port}/preview.html  (serving {d})")
+    args = [a for a in sys.argv[1:] if a != "--cors"]
+    d, port = args[0], int(args[1]) if len(args) > 1 else 8000
+    RangeHandler.cors = "--cors" in sys.argv
+    print(f"http://localhost:{port}/preview.html  (serving {d}{', CORS on' if RangeHandler.cors else ''})")
     ThreadingHTTPServer(("127.0.0.1", port), functools.partial(RangeHandler, directory=d)).serve_forever()

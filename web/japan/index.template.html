@@ -212,6 +212,7 @@ details.about p { margin: 8px 0; }
   const protocol = new pmtiles.Protocol();
   maplibregl.addProtocol("pmtiles", protocol.tile);
   const base = location.href.replace(/[^/]*([?#].*)?$/, "");
+  const tilesBase = "__TILES_BASE__" || base;   // set by 15 --tiles-base (e.g. R2); default: the page's own folder
   const B = meta.bounds;
   const sharedView = /(^#|&)map=/.test(location.hash);   // read before the map writes its own view into the hash
   const PAD = innerWidth > 720 ? { left: 410, top: 20, right: 20, bottom: 20 } : { left: 10, top: 50, right: 10, bottom: Math.round(innerHeight * 0.46) };
@@ -224,8 +225,8 @@ details.about p { margin: 8px 0; }
       version: 8,
       glyphs: base + "fonts/{fontstack}/{range}.pbf",
       sources: {
-        r: { type: "vector", url: "pmtiles://" + base + "japan.pmtiles", promoteId: { villages: "aid" } },
-        relief: { type: "raster", url: "pmtiles://" + base + "relief.pmtiles", tileSize: 256 },
+        r: { type: "vector", url: "pmtiles://" + tilesBase + "japan.pmtiles", promoteId: { villages: "aid" } },
+        relief: { type: "raster", url: "pmtiles://" + tilesBase + "relief.pmtiles", tileSize: 256 },
         castles: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       },
       layers: [

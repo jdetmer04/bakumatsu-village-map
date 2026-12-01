@@ -30,6 +30,17 @@
         "8767"
       ],
       "port": 8767
+    },
+    {
+      "name": "japan-tiles-cors",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "scripts/serve.py",
+        "web/japan",
+        "8768",
+        "--cors"
+      ],
+      "port": 8768
     }
   ]
 }
