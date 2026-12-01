@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "musashi-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "scripts/serve.py",
+        "web/musashi",
+        "8765"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "japan-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "scripts/serve.py",
+        "web/japan",
+        "8766"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "japan-web-alt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "scripts/serve.py",
+        "web/japan",
+        "8767"
+      ],
+      "port": 8767
+    }
+  ]
+}

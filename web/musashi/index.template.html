@@ -1,0 +1,470 @@
+<title>Musashi Village Holdings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;700;800&display=swap">
+<style>/*MAPLIBRE_CSS*/</style>
+<style>
+/* Layout: full-bleed map; a ledger panel docked left (bottom sheet on phones). Map keeps its parchment cartography in both themes; the panel follows the theme. */
+:root {
+  --paper: #f3f1ea;  --ink: #26221c;  --muted: #6b6457;  --rule: #d8d1c0;
+  --ai: #2f4c6e;     /* 藍 indigo accent */
+  --ai-soft: #e3e8ee; --chip: #ebe6da; --warn: #8a5a14;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --ui: "IBM Plex Sans", "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --panel-w: 400px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1c1d21; --ink: #e8e3d7; --muted: #a39d90; --rule: #36363b; --ai: #9db5d3; --ai-soft: #27303b; --chip: #2a2a2e; --warn: #d9a75a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1c1d21; --ink: #e8e3d7; --muted: #a39d90; --rule: #36363b; --ai: #9db5d3; --ai-soft: #27303b; --chip: #2a2a2e; --warn: #d9a75a; color-scheme: dark }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 14px; }
+.app { position: relative; height: 100%; display: flex; }
+#map { position: absolute; inset: 0; background: #aebfbd; }
+.panel { position: relative; z-index: 2; width: var(--panel-w); max-width: 100%; height: 100%; overflow-y: auto; background: var(--paper);
+  border-right: 1px solid var(--rule); box-shadow: 4px 0 18px rgb(0 0 0 / .12);
+  padding-block: 18px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 18px;
+  display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; }
+.mast h1 { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .02em; margin: 0; text-wrap: balance; line-height: 1.15; }
+.mast h1 span { font-weight: 500; font-size: 18px; color: var(--muted); margin-left: 6px; }
+.langs { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; margin-bottom: 10px; }
+.langs button { all: unset; cursor: pointer; font-size: 12px; padding: 3px 12px; border-radius: 999px; color: var(--muted); }
+.langs button[aria-pressed="true"] { background: var(--ai); color: var(--paper); }
+.langs button:focus-visible { outline: 2px solid var(--ai); outline-offset: 1px; }
+.approx { color: var(--muted); font-size: .85em; margin-left: 2px; cursor: help; }
+.ja-ref { color: var(--muted); font-size: 12px; }
+.mast p { margin: 6px 0 0; color: var(--muted); line-height: 1.5; font-size: 13px; }
+.eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.search { position: relative; }
+.search input { width: 100%; box-sizing: border-box; font: inherit; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.search input:focus-visible, button:focus-visible { outline: 2px solid var(--ai); outline-offset: 1px; }
+.results { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.results button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 5px; }
+.results button:hover, .results button:focus-visible { background: var(--ai-soft); }
+.results small { color: var(--muted); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.legend button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 4px; font-size: 12.5px; line-height: 1.3; }
+.legend button:hover { background: var(--chip); }
+.legend button[aria-pressed="false"] { opacity: .35; }
+.sw { width: 16px; height: 12px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.legend-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); padding: 2px 4px; }
+.hatch { background: repeating-linear-gradient(135deg, #cfc6b4 0 2px, #8c7f68 2px 3px); }
+.card { border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h2 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0; line-height: 1.2; }
+.card h3 { font-family: var(--display); font-weight: 700; font-size: 17px; margin: 0; }
+.sub { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.fact { background: var(--chip); border-radius: 4px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td { padding: 6px 4px; border-top: 1px solid var(--rule); vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hbtn { all: unset; cursor: pointer; color: var(--ai); font-weight: 500; border-bottom: 1px dotted currentColor; }
+.hbtn:hover { border-bottom-style: solid; }
+.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 3px; margin-top: 3px; background: var(--chip); color: var(--muted); }
+.tag.exempt { color: var(--warn); }
+.bar { height: 3px; background: var(--rule); border-radius: 2px; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--ai); border-radius: 2px; }
+.note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+.ghost { all: unset; cursor: pointer; font-size: 12.5px; color: var(--ai); }
+.empty { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+details.about summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+details.about { font-size: 12.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+details.about p { margin: 8px 0; }
+.credit { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.zoomhint { position: absolute; z-index: 3; left: calc(var(--panel-w) + 16px); top: calc(14px + env(safe-area-inset-top, 0px)); background: rgb(36 30 22 / .82); color: #f3ecdc;
+  font-size: 12.5px; padding: 6px 12px; border-radius: 999px; pointer-events: none; transition: opacity .2s; }
+.tip { position: absolute; z-index: 4; pointer-events: none; background: #fbf7ee; color: #2b241a; border: 1px solid #b9ab8c; border-radius: 4px; padding: 5px 8px; font-size: 12px; box-shadow: 0 2px 8px rgb(0 0 0 / .18); white-space: nowrap; }
+.tip b { font-family: var(--display); font-size: 14px; }
+/* map labels (DOM markers: no glyph server needed) */
+.castle { display: flex; align-items: flex-start; gap: 5px; cursor: pointer; transform: translate(-6px, -6px); }
+.castle i { width: 9px; height: 9px; background: #fff; border: 2px solid #3d2f22; flex: none; margin-top: 2px; }
+.castle b { font: 600 12px/1.2 var(--ui); color: #2e2418; text-shadow: 0 0 3px #f1e8d2, 0 0 3px #f1e8d2, 0 0 2px #f1e8d2; }
+.castle small { display: block; font: 400 10.5px/1.3 var(--ui); color: #5c4c38; text-shadow: 0 0 3px #f1e8d2, 0 0 2px #f1e8d2; }
+.castle:hover b { text-decoration: underline; }
+.lbl { font: 500 12px/1 var(--display); color: #6e5c40; text-shadow: 0 0 3px #efe5cc, 0 0 3px #efe5cc; pointer-events: none; white-space: nowrap; }
+.lbl.prov { font: 700 13px/1 var(--display); letter-spacing: .5em; color: #7d6b4f; }
+.edo { font: 800 16px/1 var(--display); letter-spacing: .3em; color: #2e2418; text-shadow: 0 0 4px #efe5cc, 0 0 3px #efe5cc; pointer-events: none; white-space: nowrap; }
+.hidden-lbl { display: none; }
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; max-height: 46%; border-right: 0; border-top: 1px solid var(--rule);
+    border-radius: 12px 12px 0 0; box-shadow: 0 -4px 18px rgb(0 0 0 / .18); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
+  .zoomhint { left: 50%; transform: translateX(-50%); }
+  .mast h1 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .zoomhint { transition: none; } }
+</style>
+
+<div class="app">
+  <div id="map" role="application" aria-label="Map of Musashi province village holdings"></div>
+  <aside class="panel" id="panel">
+    <header class="mast">
+      <div class="langs" role="group" aria-label="Language / 言語"><button type="button" data-lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="lede"></p>
+    </header>
+    <div class="search">
+      <p class="eyebrow"><label for="q" data-i18n="find"></label></p>
+      <input id="q" type="search" autocomplete="off">
+      <ul class="results" id="results"></ul>
+    </div>
+    <section>
+      <p class="eyebrow" data-i18n="legendHead"></p>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="card" id="sel" aria-live="polite"></section>
+    <details class="about">
+      <summary data-i18n="aboutHead"></summary>
+      <div data-i18n="about"></div>
+    </details>
+    <p class="credit"><span data-i18n="sources"></span>『幕末期近世村領域データセット』（CODH作成）「幕末期近世村領域データ」（本田謙一氏）を加工 · 国立歴史民俗博物館「旧高旧領取調帳データベース」 · 農林水産省 農業集落境界データ（2015）を加工 · 『藩IDデータセット』『藩代表点データセット』（CODH） · 国土地理院 標高タイル · Wikipedia (CC BY-SA). <span data-i18n="terms"></span></p>
+  </aside>
+  <div class="zoomhint" id="zoomhint" data-i18n="zoomhint"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script>
+(async function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- language ----------
+  // Two complete languages rather than a mix: English shows romanised names (≈ marks machine readings), 日本語 shows the sources' kanji.
+  let lang = "en";
+  if ((navigator.language || "").startsWith("ja")) lang = "ja";
+  try { lang = localStorage.getItem("lang") || lang; } catch (_) {}
+  const T = {
+    en: {
+      title: 'Musashi <span>Province, 1868</span>',
+      lede: "Who held each village at the start of Keiō 4 (January 1868): 3,063 villages assessed at 1.28 million koku of rice, divided among the shogunate, domains, 1,150 bannermen (hatamoto) and hundreds of temples and shrines.",
+      find: "Find a village", ph: "Name in romaji or Japanese, e.g. Kawagoe or 大宮",
+      legendHead: "Largest holder by kokudaka · click to filter",
+      split: "Split village: hatch colour = second holder (≥ 15%)",
+      empty: "Click any village to see every holder and its share of the rice assessment. Click a holder or a castle to light up all of its land.",
+      aboutHead: "About this map",
+      about: `<p><b>Kokudaka</b> is the official rice-yield assessment, measured in koku (about 180 litres of rice). It was the basis of taxes and rank. Holders and kokudaka come from the 1868 land register 旧高旧領取調帳 (Rekihaku database), as restored village by village in Honda's late-Edo village dataset (CODH). Hatamoto and temples are shown individually. Tax-exempt plots are listed but not counted as holders.</p>
+<p>Village outlines are 2015 agricultural-settlement boundaries (MAFF) grouped into historical villages. Rivers, coasts and reclaimed land are modern. Where several villages share one outline, they could not be separated at that resolution.</p>
+<p>Hatching marks villages where a second holder has at least 15% of the kokudaka. Castle labels give the ruling house, its status (fudai: hereditary Tokugawa vassal; tozama: "outside" lord; shinpan: Tokugawa relative) and the domain's official assessment (omotedaka), from the Japanese Wikipedia articles linked by CODH.</p>
+<p><b>Names.</b> Village names are romanised from the kana readings in the source. Domain names come from readings in their Wikipedia articles; provinces, districts and houses are standard readings. Names marked <span class="approx">≈</span> (most bannermen, temples and shrines) were read from the kanji by machine. Readings of personal and temple names are often ambiguous, so treat these as approximate. Hover over one to see the original.</p>`,
+      sources: "Sources: ", terms: "Village outlines: CC BY-SA 4.0. Holders and kokudaka: Rekihaku database, non-commercial use only.", zoomhint: "Zoom in to see individual villages",
+      loading: "Loading holder records…", noRec: "No holder records for this outline.",
+      shared: (n) => `${n} villages in one outline`,
+      sharedNote: "These villages share one modern settlement outline, so the map cannot draw them separately. Their holdings are listed one by one.",
+      uncertain: " (reading uncertain)", koku: (x) => `${fmt(x)} koku`,
+      holders: (n) => `${n} holder${n === 1 ? "" : "s"}`, exemptN: (n) => `${n} tax-exempt plot${n === 1 ? "" : "s"}`,
+      exempt: "Tax-exempt plot, not a lordship", entrusted: (who) => `Shogunal land run by ${who}`,
+      district: (d) => d ? `${d} District` : "",
+      types: { domain: "Domain", shogunal: "Shogunate", hatamoto: "Bannerman (hatamoto)", religious: "Temple / shrine", gosankyo: "Tokugawa branch house",
+        kotai_yoriai: "Kōtai-yoriai house", imperial: "Imperial", court_noble: "Court noble", other: "Other", unknown: "Unknown" },
+      status: { fudai: "Fudai (hereditary vassal)", tozama: "Tozama (outside lord)", shinpan: "Shinpan (Tokugawa relative)" },
+      statusShort: { fudai: "fudai", tozama: "tozama", shinpan: "shinpan" },
+      house: (h) => `${h} house`, omo: (x) => `Official assessment ${fmt(x)} koku`, omoShort: (x) => `${fmt(x)} koku`, lord: (l) => `Lord in 1868: ${l}`,
+      hl: "highlighted on the map",
+      holds: (n, k) => `Holds land in ${fmt(n)} outlines in Musashi, ${fmt(k)} koku in all.`,
+      holdsNone: "Holds no land in Musashi; its castle is shown for context.",
+      national: (n, k) => ` Nationally: ${fmt(n)} villages, ${fmt(k)} koku.`,
+      generic: " This is a generic name (shrine land or temple land), so several institutions may be grouped here.",
+      clear: "Clear highlight", noHit: "No village by that name.", more: (n) => ` + ${n} more`,
+      approxTip: (ja) => `Machine reading of ${ja}; may be inexact`, edo: "★ EDO", castle: "castle",
+    },
+    ja: {
+      title: '武蔵国 <span>慶応4年</span>',
+      lede: "慶応4年（1868）正月時点の村ごとの領主。3,063村・128万石が、幕府・諸藩・旗本1,150家・数百の寺社に分かれて支配されていた。",
+      find: "村を探す", ph: "村名・よみ・ローマ字（例：大宮、Kawagoe）",
+      legendHead: "最大の領主（石高順）· クリックで絞り込み",
+      split: "相給村：斜線の色＝第二の領主（石高15%以上）",
+      empty: "村をクリックすると、全ての領主と石高を表示します。領主名や城をクリックすると、その所領を全て強調表示します。",
+      aboutHead: "この地図について",
+      about: `<p>領主と石高は『旧高旧領取調帳』（国立歴史民俗博物館データベース）を、本田謙一氏の「幕末期近世村領域データ」（CODH）が村ごとに復元したもの。慶応4年正月時点。旗本・寺社は個別に表示。除地は一覧に載せるが、領主には数えない。</p>
+<p>村の範囲は2015年農林業センサスの農業集落境界（農林水産省）を村単位にまとめたもの。河川・海岸線・埋立地は現代のもの。複数の村が一つの範囲を共有する場合は、分けて描けない。</p>
+<p>斜線は、第二の領主が石高の15%以上を持つ村。城の注記（家・譜代/外様/親藩・表高）は、CODHがリンクする日本語版Wikipediaの藩記事による。</p>`,
+      sources: "出典：", terms: "村域：CC BY-SA 4.0。領主・石高：国立歴史民俗博物館データベース（非営利利用に限る）。", zoomhint: "拡大すると村ごとに表示",
+      loading: "読み込み中…", noRec: "この範囲には領主の記録がありません。",
+      shared: (n) => `${n}村が同じ範囲`,
+      sharedNote: "これらの村は現代の同じ集落範囲に含まれるため、分けて描けません。所領は村ごとに一覧にしています。",
+      uncertain: "（よみ不確実）", koku: (x) => `${fmt(x)}石`,
+      holders: (n) => `領主${n}`, exemptN: (n) => `除地${n}`,
+      exempt: "除地", entrusted: (who) => `預所 · ${who}`,
+      district: (d) => d || "",
+      types: { domain: "藩", shogunal: "幕領", hatamoto: "旗本", religious: "寺社", gosankyo: "御三卿",
+        kotai_yoriai: "交代寄合", imperial: "皇室", court_noble: "公家", other: "その他", unknown: "不明" },
+      status: { fudai: "譜代", tozama: "外様", shinpan: "親藩" }, statusShort: { fudai: "譜代", tozama: "外様", shinpan: "親藩" },
+      house: (h) => h, omo: (x) => `表高 ${man(x)}`, omoShort: (x) => man(x), lord: (l) => `藩主 ${l}`,
+      hl: "地図上で強調表示",
+      holds: (n, k) => `武蔵国内 ${fmt(n)}範囲・計${fmt(k)}石を領有。`,
+      holdsNone: "武蔵国内に所領なし（城は参考表示）。",
+      national: (n, k) => ` 全国：${fmt(n)}村・${fmt(k)}石。`,
+      generic: " 「社領」などの総称のため、複数の寺社をまとめている可能性があります。",
+      clear: "強調を解除", noHit: "該当する村がありません。", more: (n) => ` ほか${n}`,
+      approxTip: () => "", edo: "★ 江戸", castle: "城",
+    },
+  };
+  const fmt = (x) => Math.round(x).toLocaleString("en-US");
+  const man = (x) => (x >= 1e4 ? `${+(x / 1e4).toFixed(2)}万石` : `${fmt(x)}石`);
+  const t = (k, ...a) => { const v = T[lang][k]; return typeof v === "function" ? v(...a) : v; };
+
+  const meta = await (await fetch("meta.json")).json();
+  const colorExpr = ["match", ["get", "c1"], ...meta.classes.flatMap((c) => [c.id, c.color]), "#bdb6a6"];
+  const DIST_EN = Object.fromEntries(meta.districts.map((d) => [d.ja, d.en]));
+
+  // Whole-file PMTiles source: the demo is small enough to fetch once; a national build would use HTTP range requests instead.
+  // Published as region.pmtiles.wasm: the Artifact host only serves listed extensions, and a binary
+  // type is needed. The bytes are plain PMTiles; the content type is irrelevant to arrayBuffer().
+  const buf = await (await fetch("region.pmtiles.wasm")).arrayBuffer();
+  const source = { getKey: () => "region.pmtiles", getBytes: async (o, l) => ({ data: buf.slice(o, o + l) }) };
+  const pm = new pmtiles.PMTiles(source);
+  const protocol = new pmtiles.Protocol();
+  protocol.add(pm);
+  maplibregl.addProtocol("pmtiles", protocol.tile);
+
+  const B = meta.bounds;
+  const map = new maplibregl.Map({
+    container: "map", attributionControl: false, maxZoom: 15, minZoom: 7,
+    maxBounds: [[B[0] - 0.6, B[1] - 0.5], [B[2] + 0.6, B[3] + 0.5]],
+    bounds: [[138.7, 35.3], [139.95, 36.3]], fitBoundsOptions: { padding: innerWidth > 720 ? { left: 410, top: 20, right: 20, bottom: 20 } : { left: 10, top: 50, right: 10, bottom: Math.round(innerHeight * 0.46) } },
+    style: {
+      version: 8,
+      sources: {
+        r: { type: "vector", url: "pmtiles://region.pmtiles", promoteId: { villages: "aid" } },
+        hs: { type: "image", url: "hillshade.png", coordinates: meta.hillshade },
+      },
+      layers: [
+        { id: "sea", type: "background", paint: { "background-color": "#aebfbd" } },
+        { id: "land", type: "fill", source: "r", "source-layer": "land", paint: { "fill-color": "#e4d8bb" } },
+        { id: "blocks", type: "fill", source: "r", "source-layer": "blocks", maxzoom: 10, paint: { "fill-color": colorExpr } },
+        { id: "villages", type: "fill", source: "r", "source-layer": "villages", minzoom: 10, paint: { "fill-color": colorExpr } },
+        { id: "hatch", type: "fill", source: "r", "source-layer": "villages", minzoom: 10, filter: ["!=", ["get", "c2"], ""],
+          paint: { "fill-pattern": ["concat", "hatch-", ["get", "c2"]] } },
+        { id: "relief", type: "raster", source: "hs", paint: { "raster-fade-duration": 0 } },
+        { id: "village-edges", type: "line", source: "r", "source-layer": "villages", minzoom: 11, paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.75 } },
+        { id: "block-edges", type: "line", source: "r", "source-layer": "blocks", maxzoom: 10, paint: { "line-color": "#ffffff", "line-width": 0.6 } },
+        { id: "districts", type: "line", source: "r", "source-layer": "districts", minzoom: 9, paint: { "line-color": "#8a7656", "line-width": 0.8, "line-dasharray": [3, 2], "line-opacity": 0.6 } },
+        { id: "provinces", type: "line", source: "r", "source-layer": "provinces", paint: { "line-color": "#9c8a6c", "line-width": 0.8 } },
+        { id: "focus", type: "line", source: "r", "source-layer": "provinces", filter: ["==", ["get", "focus"], 1], paint: { "line-color": "#3d2f22", "line-width": 2 } },
+        { id: "coast", type: "line", source: "r", "source-layer": "land", paint: { "line-color": "#7d8e8a", "line-width": 0.7 } },
+        { id: "hl", type: "line", source: "r", "source-layer": "villages", paint: { "line-color": "#1d1a14", "line-width": ["case", ["boolean", ["feature-state", "hl"], false], 1.6, 0] } },
+        { id: "hover", type: "line", source: "r", "source-layer": "villages", paint: { "line-color": "#1d1a14", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.4, 0] } },
+        { id: "sel", type: "line", source: "r", "source-layer": "villages", paint: { "line-color": "#2f4c6e", "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3, 0] } },
+      ],
+    },
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "CODH · Honda · Rekihaku · MAFF · GSI" }), "bottom-right");
+
+  // diagonal hatch sprites, one per class, drawn in a darker shade of that class
+  function hatchImage(hex) {
+    const n = 12, c = document.createElement("canvas"); c.width = c.height = n;
+    const g = c.getContext("2d"); const r = parseInt(hex.slice(1, 3), 16) * .7, gg = parseInt(hex.slice(3, 5), 16) * .7, b = parseInt(hex.slice(5, 7), 16) * .7;
+    g.strokeStyle = `rgba(${r|0},${gg|0},${b|0},.95)`; g.lineWidth = 1.6;
+    for (const o of [-n, 0, n]) { g.beginPath(); g.moveTo(o, n); g.lineTo(o + n, 0); g.stroke(); }
+    return g.getImageData(0, 0, n, n);
+  }
+  map.on("load", () => { for (const c of meta.classes) map.addImage("hatch-" + c.id, hatchImage(c.color), { pixelRatio: 1.5 }); });
+
+  // ---------- names ----------
+  let D = null, Dp = null;
+  const loadDetails = () => (Dp ??= fetch("details.json").then((r) => r.json()).then((d) => (D = d)));
+  // English name for a Japanese string: [text, approx?]. Codes: k source kana, h hand-written, l language model, a pykakasi.
+  function enName(ja, pair) {
+    const p = pair || (D && D.names_en[ja]);
+    return p ? [p[0], p[1] === "l" || p[1] === "a"] : [ja, false];
+  }
+  function nameHTML(ja, pair) {
+    if (lang === "ja") return esc(ja);
+    const [en, approx] = enName(ja, pair);
+    return esc(en) + (approx ? `<span class="approx" title="${esc(t("approxTip", ja))}">≈</span>` : "");
+  }
+  // holder name for one holding row: rows can be more specific than the entity (e.g. a shogunal intendant)
+  function holderHTML(h, e) {
+    if (lang === "ja") return esc(h[1]);
+    if (e && e.type === "domain") return esc(e.en ? e.en[0] : h[1]);
+    return nameHTML(h[1], D.names_en[h[1]] || (h[1] === e?.name ? e.en : null));
+  }
+  const district = (ja) => t("district", lang === "ja" ? ja : DIST_EN[ja] || ja);
+
+  // ---------- static text + legend ----------
+  const groups = [];
+  for (const c of meta.classes) { let g = groups.find((x) => x.en === c.en); if (!g) groups.push(g = { en: c.en, ja: c.ja, color: c.color, ids: [] }); g.ids.push(c.id); }
+  const off = new Set();
+  function renderStatic() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
+    $("#q").placeholder = t("ph");
+    document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    const legend = $("#legend"); legend.innerHTML = "";
+    for (const g of groups) {
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(!g.ids.some((i) => off.has(i))));
+      b.innerHTML = `<span class="sw" style="background:${g.color}"></span>${esc(g[lang])}`;
+      b.onclick = () => { const on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", String(!on)); g.ids.forEach((i) => on ? off.add(i) : off.delete(i)); applyOpacity(); };
+      legend.append(b);
+    }
+    legend.insertAdjacentHTML("beforeend", `<div class="legend-note"><span class="sw hatch"></span>${esc(t("split"))}</div>`);
+  }
+
+  let hlSet = new Set();
+  function applyOpacity() {
+    const dim = [...off];
+    const byClass = dim.length ? ["case", ["in", ["get", "c1"], ["literal", dim]], 0.12, 1] : 1;
+    const v = hlSet.size ? ["case", ["boolean", ["feature-state", "hl"], false], 1, 0.22] : byClass;
+    map.setPaintProperty("villages", "fill-opacity", v);
+    map.setPaintProperty("hatch", "fill-opacity", v);
+    map.setPaintProperty("blocks", "fill-opacity", hlSet.size ? 0.35 : byClass);
+  }
+
+  // ---------- labels as DOM markers (no glyph server needed); rebuilt on language change ----------
+  let markers = [], zoomed = [];
+  function label(lnglat, el, minZ) { markers.push(new maplibregl.Marker({ element: el, anchor: "left" }).setLngLat(lnglat).addTo(map)); if (minZ) zoomed.push([el, minZ]); }
+  function renderLabels() {
+    markers.forEach((m) => m.remove()); markers = []; zoomed = [];
+    for (const d of meta.districts) { const el = document.createElement("div"); el.className = "lbl"; el.textContent = lang === "ja" ? d.ja : d.en || d.ja; label([d.lon, d.lat], el, 9.6); }
+    for (const p of meta.provinces) {
+      if (p.ja === meta.focus) continue;
+      const el = document.createElement("div"); el.className = "lbl prov"; el.textContent = lang === "ja" ? p.ja : (p.en || p.ja).toUpperCase(); label([p.lon, p.lat], el);
+    }
+    { const el = document.createElement("div"); el.className = "edo"; el.textContent = t("edo"); label(meta.edo, el); }
+    for (const c of meta.castles) {
+      const el = document.createElement("div"); el.className = "castle"; el.tabIndex = 0; el.setAttribute("role", "button");
+      const name = lang === "ja" ? c.ja : c.en || c.ja;
+      const house = lang === "ja" ? c.house : c.house_en;
+      const sub = [house, c.status ? t("statusShort")[c.status] : "", c.omotedaka ? t("omoShort", c.omotedaka) : ""].filter(Boolean).join(" · ");
+      el.innerHTML = `<i></i><span><b>${esc(name)}</b><small>${esc(sub)}</small></span>`;
+      el.setAttribute("aria-label", `${name} ${t("castle")}, ${sub}`);
+      const go = (e) => { e.stopPropagation(); showEntity(c.id, c); };
+      el.addEventListener("click", go); el.addEventListener("keydown", (e) => { if (e.key === "Enter") go(e); });
+      label([c.lon, c.lat], el, 0);
+    }
+    onZoom();
+  }
+  const hint = $("#zoomhint");
+  function onZoom() {
+    const z = map.getZoom();
+    for (const [el, mz] of zoomed) el.classList.toggle("hidden-lbl", z < mz);
+    document.querySelectorAll(".castle small").forEach((s) => (s.style.display = z < 9 ? "none" : ""));
+    hint.style.opacity = z < 10 ? 1 : 0;
+  }
+  map.on("zoom", onZoom); map.on("load", onZoom);
+
+  // ---------- selection card ----------
+  const sel = $("#sel");
+  let selected = null, hovered = null, shownEntity = null;
+  function setState(aid, key, val) { if (aid) map.setFeatureState({ source: "r", sourceLayer: "villages", id: aid }, { [key]: val }); }
+
+  async function selectUnit(aid, fly) {
+    setState(selected, "sel", false); selected = aid; setState(aid, "sel", true);
+    sel.innerHTML = `<p class="empty">${esc(t("loading"))}</p>`;
+    await loadDetails();
+    const u = D.units[aid];
+    if (!u) { sel.innerHTML = `<p class="empty">${esc(t("noRec"))}</p>`; return; }
+    if (fly && u.c) map.flyTo({ center: u.c, zoom: Math.max(map.getZoom(), 12.5) });
+    const vs = u.v, multi = vs.length > 1;
+    const vname = (v) => lang === "ja" ? v.n : v.r || v.n;
+    const vsub = (v) => lang === "ja" ? (v.y ? v.y + (v.ra === 2 ? t("uncertain") : "") : "") : `${v.n}${v.ra === 2 ? t("uncertain") : ""}`;
+    let html = `<div><p class="eyebrow">${esc(district(u.g))}${multi ? ` · ${esc(t("shared", vs.length))}` : ""}</p>
+      <h2>${vs.map((v) => esc(vname(v))).join(lang === "ja" ? "・" : " · ")}</h2>
+      <div class="sub">${vs.map((v) => `<span ${lang === "en" ? 'lang="ja" class="ja-ref"' : ""}>${esc(vsub(v))}</span>`).join("")}</div></div>`;
+    if (multi) html += `<p class="note">${esc(t("sharedNote"))}</p>`;
+    for (const v of vs) {
+      const fief = v.h.filter((h) => h[2] !== "exempt");
+      const hcount = new Set(fief.map((h) => h[0])).size, nex = v.h.length - fief.length;
+      html += `${multi ? `<h3>${esc(vname(v))}</h3>` : ""}<div class="facts"><span class="fact">${esc(t("koku", v.k))}</span><span class="fact">${esc(t("holders", hcount))}</span>${nex ? `<span class="fact">${esc(t("exemptN", nex))}</span>` : ""}</div>`;
+      html += `<table><tbody>${v.h.map((h) => {
+        const e = D.entities[h[0]] || {}; const share = v.k > 0 ? h[3] / v.k : 0;
+        const tag = h[2] === "exempt" ? `<span class="tag exempt">${esc(t("exempt"))}</span>`
+          : h[2] === "entrusted" ? `<span class="tag">${t("entrusted", lang === "ja" ? esc(h[4]) : nameHTML(h[4]))}</span>`
+          : `<span class="tag">${esc(t("types")[e.type] || "")}</span>`;
+        return `<tr><td><button class="hbtn" type="button" data-e="${esc(h[0])}">${holderHTML(h, e)}</button><br>${tag}${h[2] !== "exempt" ? `<div class="bar"><i style="width:${(share * 100).toFixed(1)}%"></i></div>` : ""}</td><td class="num">${h[3] ? fmt(h[3]) : "—"}</td></tr>`;
+      }).join("")}</tbody></table>`;
+    }
+    sel.innerHTML = html;
+    sel.querySelectorAll(".hbtn").forEach((b) => (b.onclick = () => showEntity(b.dataset.e)));
+  }
+
+  async function showEntity(eid, castle) {
+    shownEntity = [eid, castle];
+    await loadDetails();
+    const e = D.entities[eid];
+    const aids = Object.entries(D.units).filter(([, u]) => u.v.some((v) => v.h.some((h) => h[0] === eid && h[2] !== "exempt"))).map(([a]) => a);
+    for (const a of hlSet) setState(a, "hl", false);
+    hlSet = new Set(aids); for (const a of hlSet) setState(a, "hl", true); applyOpacity();
+    let k = 0; for (const a of aids) for (const v of D.units[a].v) for (const h of v.h) if (h[0] === eid) k += h[3];
+    const name = lang === "ja" ? esc(e ? e.name : castle ? castle.ja + "藩" : eid)
+      : e ? (e.type === "domain" ? esc(e.en ? e.en[0] : e.name) : nameHTML(e.name, e.en)) : esc(castle ? castle.en_full || castle.en : eid);
+    const facts = [];
+    const house = lang === "ja" ? (e && e.house) || (castle && castle.house) : (e && e.house_en) || (castle && castle.house_en);
+    const status = (e && e.status) || (castle && castle.status);
+    const omo = (e && e.omotedaka) || (castle && castle.omotedaka);
+    const lord = lang === "ja" ? (e && e.lord) || (castle && castle.lord) : (e && e.lord_en) || (castle && castle.lord_en);
+    if (house) facts.push(t("house", house)); if (status) facts.push(t("status")[status]); if (omo) facts.push(t("omo", omo)); if (lord) facts.push(t("lord", lord));
+    const box = document.createElement("div"); box.className = "card"; box.id = "entity";
+    box.innerHTML = `<p class="eyebrow">${esc(t("types")[e?.type || "domain"])} · ${esc(t("hl"))}</p><h2>${name}</h2>
+      ${lang === "en" && e && e.type !== "domain" ? `<div class="sub"><span lang="ja" class="ja-ref">${esc(e.name)}</span></div>` : ""}
+      ${facts.length ? `<div class="facts">${facts.map((f) => `<span class="fact">${esc(f)}</span>`).join("")}</div>` : ""}
+      <p class="note">${esc(aids.length ? t("holds", aids.length, k) : t("holdsNone"))}${e && e.nv ? esc(t("national", e.nv, e.koku)) : ""}${e && e.generic ? esc(t("generic")) : ""}</p>
+      <button class="ghost" type="button" id="clearhl">${esc(t("clear"))}</button>`;
+    document.getElementById("entity")?.remove(); sel.before(box);
+    box.querySelector("#clearhl").onclick = () => { for (const a of hlSet) setState(a, "hl", false); hlSet = new Set(); applyOpacity(); box.remove(); shownEntity = null; };
+    if (aids.length && !castle && !showEntity.quiet) {
+      const pts = aids.map((a) => D.units[a].c).filter(Boolean);
+      const bb = pts.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [180, 90, -180, -90]);
+      map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: innerWidth > 720 ? { left: 430, top: 60, right: 60, bottom: 60 } : 40, maxZoom: 12 });
+    }
+    if (!showEntity.quiet) $("#panel").scrollTop = 0;
+  }
+
+  // ---------- hover + click ----------
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; $(".app").append(tip);
+  map.on("mousemove", "villages", (ev) => {
+    const f = ev.features[0]; if (!f) return;
+    if (hovered !== f.id) { setState(hovered, "hover", false); hovered = f.id; setState(hovered, "hover", true); }
+    map.getCanvas().style.cursor = "pointer";
+    tip.hidden = false; tip.style.left = ev.point.x + 14 + "px"; tip.style.top = ev.point.y + 10 + "px";
+    const p = f.properties, c = meta.classes.find((x) => x.id === p.c1);
+    tip.innerHTML = `<b>${esc(lang === "ja" ? p.nm : p.rm || p.nm)}</b><br>${esc(c ? c[lang] : "")}${p.nh > 1 ? esc(t("more", p.nh - 1)) : ""} · ${esc(t("koku", p.koku))}`;
+  });
+  map.on("mouseleave", "villages", () => { setState(hovered, "hover", false); hovered = null; tip.hidden = true; map.getCanvas().style.cursor = ""; });
+  map.on("click", "villages", (ev) => { const f = ev.features[0]; if (f) selectUnit(f.id); });
+  map.on("click", "blocks", (ev) => { if (map.getZoom() < 10) map.easeTo({ center: ev.lngLat, zoom: 11 }); });
+
+  // ---------- search (both scripts, whatever the language) ----------
+  const q = $("#q"), results = $("#results");
+  const fold = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  q.addEventListener("focus", loadDetails);
+  async function runSearch() {
+    const t0 = fold(q.value.trim()); results.innerHTML = ""; if (t0.length < 1) return;
+    await loadDetails();
+    const hits = [];
+    for (const [aid, u] of Object.entries(D.units)) for (const v of u.v)
+      if (v.n.includes(q.value.trim()) || fold(v.r).includes(t0) || (v.y || "").includes(q.value.trim())) { hits.push([aid, v, u]); if (hits.length >= 8) break; }
+    results.innerHTML = hits.length ? "" : `<li class="empty">${esc(t("noHit"))}</li>`;
+    for (const [aid, v, u] of hits) {
+      const li = document.createElement("li"); const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = lang === "ja" ? `<span>${esc(v.n)} <small>${esc(v.y)}</small></span><small>${esc(u.g)}</small>`
+        : `<span>${esc(v.r || v.n)} <small lang="ja">${esc(v.n)}</small></span><small>${esc(district(u.g))}</small>`;
+      b.onclick = () => { results.innerHTML = ""; selectUnit(aid, true); }; li.append(b); results.append(li);
+    }
+  }
+  q.addEventListener("input", runSearch);
+
+  // ---------- language switch: re-render everything in place, keeping the selection ----------
+  async function setLang(l) {
+    lang = l; try { localStorage.setItem("lang", l); } catch (_) {}
+    renderStatic(); renderLabels();
+    if (selected) await selectUnit(selected, false); else sel.innerHTML = `<p class="empty">${esc(t("empty"))}</p>`;
+    if (shownEntity) { showEntity.quiet = true; await showEntity(...shownEntity); showEntity.quiet = false; }
+    if (q.value) runSearch();
+  }
+  document.querySelectorAll(".langs button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
+  renderStatic(); renderLabels();
+  sel.innerHTML = `<p class="empty">${esc(t("empty"))}</p>`;
+
+  // ---------- open in a working state: the most divided village in Musashi ----------
+  map.once("idle", async () => {
+    await loadDetails();
+    let best = null, n = 0;
+    for (const [aid, u] of Object.entries(D.units)) { if (u.v.length !== 1) continue; const s = new Set(u.v[0].h.filter((h) => h[2] !== "exempt").map((h) => h[0])).size; if (s > n && u.v[0].k > 400) { n = s; best = aid; } }
+    if (best && !selected) selectUnit(best, false);
+  });
+})();
+</script>

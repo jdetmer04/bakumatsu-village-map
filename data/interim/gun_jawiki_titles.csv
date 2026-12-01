@@ -1,0 +1,633 @@
+郡ID,郡名,国名,title,method
+K01G01,津軽郡,陸奥,津軽郡 (陸奥国),disambiguation
+K01G02,二戸郡,陸奥,二戸郡,title
+K01G03,三戸郡,陸奥,三戸郡,title
+K01G04,北郡,陸奥,北郡,title
+K03G01,茨城郡,常陸,茨城郡,title
+K03G02,那珂郡,常陸,那珂郡,title
+K03G03,久慈郡,常陸,久慈郡,title
+K03G04,多賀郡,常陸,多賀郡,title
+K03G05,鹿島郡,常陸,鹿島郡 (常陸国),disambiguation
+K03G06,行方郡,常陸,行方郡 (茨城県),disambiguation
+K03G07,新治郡,常陸,新治郡,title
+K03G08,河内郡,常陸,河内郡 (常陸国),disambiguation
+K03G09,信太郡,常陸,信太郡,title
+K03G10,筑波郡,常陸,筑波郡,title
+K03G11,真壁郡,常陸,真壁郡,title
+K04G01,天羽郡,上総,天羽郡,title
+K04G02,周淮郡,上総,周淮郡,title
+K04G03,望陀郡,上総,望陀郡,title
+K04G04,市原郡,上総,市原郡,title
+K04G05,夷隅郡,上総,夷隅郡,title
+K04G06,埴生郡,上総,埴生郡 (上総国),disambiguation
+K04G07,長柄郡,上総,長柄郡,title
+K04G08,山辺郡,上総,山辺郡 (千葉県),disambiguation
+K04G09,武射郡,上総,武射郡,title
+K05G01,葛飾郡,下総,葛飾郡,title
+K05G02,猿島郡,下総,猿島郡,title
+K05G03,結城郡,下総,結城郡,title
+K05G04,豊田郡,下総,豊田郡 (下総国),disambiguation
+K05G05,岡田郡,下総,岡田郡,title
+K05G06,千葉郡,下総,千葉郡,title
+K05G07,印旛郡,下総,印旛郡,title
+K05G08,埴生郡,下総,埴生郡 (下総国),disambiguation
+K05G09,香取郡,下総,香取郡,title
+K05G10,匝瑳郡,下総,匝瑳郡,title
+K05G11,海上郡,下総,海上郡,title
+K05G12,相馬郡,下総,相馬郡 (下総国),disambiguation
+K06G01,長狭郡,安房,長狭郡,title
+K06G02,朝夷郡,安房,朝夷郡,title
+K06G03,平郡,安房,平郡,title
+K06G04,安房郡,安房,安房郡,title
+K07G01,群馬郡,上野,群馬郡,title
+K07G02,勢多郡,上野,勢多郡,title
+K07G03,利根郡,上野,利根郡,title
+K07G04,碓氷郡,上野,碓氷郡,title
+K07G05,吾妻郡,上野,吾妻郡,title
+K07G06,甘楽郡,上野,甘楽郡,title
+K07G07,佐位郡,上野,佐位郡,title
+K07G08,多胡郡,上野,多胡郡,title
+K07G09,緑野郡,上野,緑野郡,title
+K07G10,片岡郡,上野,片岡郡,title
+K07G11,那波郡,上野,那波郡,title
+K07G12,新田郡,上野,新田郡,title
+K07G13,山田郡,上野,山田郡 (群馬県),disambiguation
+K07G14,邑楽郡,上野,邑楽郡,title
+K08G01,都賀郡,下野,都賀郡,title
+K08G08,那須郡,下野,那須郡,title
+K08G02,寒川郡,下野,寒川郡 (栃木県),disambiguation
+K08G03,安蘇郡,下野,安蘇郡,title
+K08G04,梁田郡,下野,梁田郡,title
+K08G05,足利郡,下野,足利郡,title
+K08G06,河内郡,下野,河内郡,title
+K08G07,芳賀郡,下野,芳賀郡,title
+K08G09,塩谷郡,下野,塩谷郡,title
+K09G01,豊島郡,武蔵,豊島郡 (武蔵国),disambiguation
+K09G02,荏原郡,武蔵,荏原郡,title
+K09G03,足立郡,武蔵,足立郡,title
+K09G04,葛飾郡,武蔵,葛飾郡,title
+K09G05,多摩郡,武蔵,多摩郡,title
+K09G06,久良岐郡,武蔵,久良岐郡,title
+K09G07,橘樹郡,武蔵,橘樹郡,title
+K09G08,都筑郡,武蔵,都筑郡,title
+K09G09,埼玉郡,武蔵,埼玉郡,title
+K09G10,比企郡,武蔵,比企郡,title
+K09G11,高麗郡,武蔵,高麗郡,title
+K09G12,男衾郡,武蔵,男衾郡,title
+K09G13,入間郡,武蔵,入間郡,title
+K09G14,榛沢郡,武蔵,榛沢郡,title
+K09G15,児玉郡,武蔵,児玉郡,title
+K09G16,秩父郡,武蔵,秩父郡,title
+K09G17,那珂郡,武蔵,那珂郡 (武蔵国),disambiguation
+K09G18,横見郡,武蔵,横見郡,title
+K09G19,大里郡,武蔵,大里郡,title
+K09G20,賀美郡,武蔵,賀美郡,title
+K09G21,新座郡,武蔵,新座郡,title
+K09G22,幡羅郡,武蔵,幡羅郡,title
+K10G01,三浦郡,相模,三浦郡,title
+K10G02,鎌倉郡,相模,鎌倉郡,title
+K10G03,高座郡,相模,高座郡,title
+K10G04,足柄下郡,相模,足柄下郡,title
+K10G05,足柄下郡,相模,足柄下郡,title
+K10G06,淘綾郡,相模,淘綾郡,title
+K10G07,大住郡,相模,大住郡,title
+K10G08,愛甲郡,相模,愛甲郡,title
+K10G09,津久井郡,相模,津久井郡,title
+K11G01,君沢郡,伊豆,君沢郡,title
+K11G02,田方郡,伊豆,田方郡,title
+K11G03,賀茂郡,伊豆,賀茂郡,title
+K11G04,那賀郡,伊豆,那賀郡 (伊豆国),disambiguation
+K12G01,加茂郡,佐渡,加茂郡 (新潟県),search
+K12G02,羽茂郡,佐渡,羽茂郡,title
+K12G03,雑太郡,佐渡,雑太郡,title
+K13G01,頸城郡,越後,頸城郡,title
+K13G02,古志郡,越後,古志郡,title
+K13G03,魚沼郡,越後,魚沼郡,title
+K13G04,刈羽郡,越後,刈羽郡,title
+K13G05,三島郡,越後,三島郡 (新潟県),disambiguation
+K13G06,蒲原郡,越後,蒲原郡,title
+K13G07,岩船郡,越後,岩船郡,title
+K14G01,新川郡,越中,新川郡,title
+K14G02,婦負郡,越中,婦負郡,title
+K14G03,射水郡,越中,射水郡,title
+K14G04,砺波郡,越中,砺波郡,title
+K15G01,羽咋郡,能登,羽咋郡,title
+K15G02,鹿島郡,能登,鹿島郡,title
+K15G03,鳳至郡,能登,鳳至郡,title
+K15G04,珠洲郡,能登,珠洲郡,title
+K16G01,河北郡,加賀,河北郡,title
+K16G02,石川郡,加賀,石川郡 (石川県),search
+K16G03,能美郡,加賀,能美郡,title
+K16G04,江沼郡,加賀,江沼郡,title
+K17G01,南条郡,越前,南条郡,title
+K17G02,今立郡,越前,今立郡,title
+K17G03,丹生郡,越前,丹生郡,title
+K17G04,大野郡,越前,大野郡 (福井県),disambiguation
+K17G05,足羽郡,越前,足羽郡,title
+K17G06,吉田郡,越前,吉田郡,title
+K17G07,坂井郡,越前,坂井郡,title
+K17G08,敦賀郡,越前,敦賀郡,title
+K18G01,山梨郡,甲斐,山梨郡,title
+K18G02,八代郡,甲斐,八代郡 (甲斐国),disambiguation
+K18G03,巨摩郡,甲斐,巨摩郡,title
+K18G04,都留郡,甲斐,都留郡,title
+K19G01,水内郡,信濃,水内郡,title
+K19G02,高井郡,信濃,高井郡,title
+K19G06,高井郡,信濃,高井郡,title
+K19G03,埴科郡,信濃,埴科郡,title
+K19G04,更級郡,信濃,更級郡,title
+K19G05,小県郡,信濃,小県郡,title
+K19G07,筑摩郡,信濃,筑摩郡,title
+K19G08,安曇郡,信濃,安曇郡,title
+K19G09,諏訪郡,信濃,諏訪郡,title
+K19G10,伊那郡,信濃,伊那郡,title
+K20G01,益田郡,飛騨,益田郡,title
+K20G02,大野郡,飛騨,大野郡,title
+K20G03,吉城郡,飛騨,吉城郡,title
+K21G01,駿東郡,駿河,駿東郡,title
+K21G02,富士郡,駿河,富士郡,title
+K21G03,庵原郡,駿河,庵原郡,title
+K21G04,有渡郡,駿河,有渡郡,title
+K21G05,安倍郡,駿河,安倍郡,title
+K21G06,志太郡,駿河,志太郡,title
+K21G07,益津郡,駿河,益津郡,title
+K22G01,榛原郡,遠江,榛原郡,title
+K22G02,城東郡,遠江,城東郡,title
+K22G03,佐野郡,遠江,佐野郡,title
+K22G04,周智郡,遠江,周智郡,title
+K22G05,磐田郡,遠江,磐田郡,title
+K22G06,山名郡,遠江,山名郡,title
+K22G07,豊田郡,遠江,豊田郡 (遠江国),disambiguation
+K22G08,長上郡,遠江,長上郡,title
+K22G09,敷知郡,遠江,敷知郡,title
+K22G10,麁玉郡,遠江,麁玉郡,title
+K22G11,引佐郡,遠江,引佐郡,title
+K22G12,浜名郡,遠江,浜名郡,title
+K23G01,碧海郡,三河,碧海郡,title
+K23G02,幡豆郡,三河,幡豆郡,title
+K23G03,額田郡,三河,額田郡,title
+K23G04,加茂郡,三河,加茂郡 (三河国),disambiguation
+K23G05,設楽郡,三河,設楽郡,title
+K23G06,宝飯郡,三河,宝飯郡,title
+K23G07,渥美郡,三河,渥美郡,title
+K23G08,八名郡,三河,八名郡,title
+K24G01,愛知郡,尾張,愛知郡 (愛知県),disambiguation
+K24G02,春日井郡,尾張,春日井郡,title
+K24G03,丹羽郡,尾張,丹羽郡,title
+K24G04,葉栗郡,尾張,葉栗郡,title
+K24G05,中島郡,尾張,中島郡,title
+K24G06,海東郡,尾張,海東郡,title
+K24G07,海西郡,尾張,海西郡,title
+K24G08,知多郡,尾張,知多郡,title
+K25G01,厚見郡,美濃,厚見郡,title
+K25G02,各務郡,美濃,各務郡,title
+K25G03,羽栗郡,美濃,羽栗郡,title
+K25G04,中島郡,美濃,中島郡,title
+K25G05,海西郡,美濃,海西郡,title
+K25G06,石津郡,美濃,石津郡,title
+K25G07,多芸郡,美濃,多芸郡,title
+K25G08,不破郡,美濃,不破郡,title
+K25G09,安八郡,美濃,安八郡,title
+K25G10,池田郡,美濃,池田郡,title
+K25G11,大野郡,美濃,大野郡 (美濃国),disambiguation
+K25G12,本巣郡,美濃,本巣郡,title
+K25G13,席田郡,美濃,席田郡 (岐阜県),disambiguation
+K25G14,方県郡,美濃,方県郡,title
+K25G15,山県郡,美濃,山県郡 (岐阜県),search
+K25G16,武儀郡,美濃,武儀郡,title
+K25G17,郡上郡,美濃,郡上郡,title
+K25G18,加茂郡,美濃,加茂郡,title
+K25G19,可児郡,美濃,可児郡,title
+K25G20,土岐郡,美濃,土岐郡,title
+K25G21,恵那郡,美濃,恵那郡,title
+K26G01,桑名郡,伊勢,桑名郡,title
+K26G02,員弁郡,伊勢,員弁郡,title
+K26G03,朝明郡,伊勢,朝明郡,title
+K26G04,三重郡,伊勢,三重郡,title
+K26G05,河曲郡,伊勢,河曲郡,title
+K26G06,奄藝郡,伊勢,奄芸郡,title
+K26G07,鈴鹿郡,伊勢,鈴鹿郡,title
+K26G08,安濃郡,伊勢,安濃郡 (三重県),disambiguation
+K26G09,一志郡,伊勢,一志郡,title
+K26G10,飯高郡,伊勢,飯高郡,title
+K26G11,飯野郡,伊勢,飯野郡,title
+K26G12,多気郡,伊勢,多気郡,title
+K26G13,度会郡,伊勢,度会郡,title
+K27G01,答志郡,志摩,答志郡,title
+K27G02,英虞郡,志摩,英虞郡,title
+K28G01,阿拝郡,伊賀,阿拝郡,title
+K28G02,山田郡,伊賀,山田郡 (三重県),disambiguation
+K28G03,名張郡,伊賀,名張郡,title
+K28G04,伊賀郡,伊賀,伊賀郡,title
+K29G01,遠敷郡,若狭,遠敷郡,title
+K29G02,大飯郡,若狭,大飯郡,title
+K29G03,三方郡,若狭,三方郡,title
+K30G01,滋賀郡,近江,滋賀郡,title
+K30G07,愛知郡,近江,愛知郡 (滋賀県),disambiguation
+K30G02,栗太郡,近江,栗太郡,title
+K30G03,野洲郡,近江,野洲郡,title
+K30G04,甲賀郡,近江,甲賀郡,title
+K30G05,蒲生郡,近江,蒲生郡,title
+K30G06,神崎郡,近江,神崎郡 (滋賀県),disambiguation
+K30G08,犬上郡,近江,犬上郡,title
+K30G09,坂田郡,近江,坂田郡,title
+K30G10,浅井郡,近江,浅井郡,title
+K30G11,伊香郡,近江,伊香郡,title
+K30G12,高島郡,近江,高島郡 (滋賀県),disambiguation
+K31G01,愛宕郡,山城,愛宕郡,title
+K31G02,葛野郡,山城,葛野郡,title
+K31G03,乙訓郡,山城,乙訓郡,title
+K31G04,紀伊郡,山城,紀伊郡,title
+K31G05,宇治郡,山城,宇治郡,title
+K31G06,久世郡,山城,久世郡,title
+K31G07,綴喜郡,山城,綴喜郡,title
+K31G08,相楽郡,山城,相楽郡,title
+K32G01,添上郡,大和,添上郡,title
+K32G02,添下郡,大和,添下郡,title
+K32G03,平群郡,大和,平群郡,title
+K32G04,広瀬郡,大和,広瀬郡,title
+K32G05,葛上郡,大和,葛上郡,title
+K32G06,葛下郡,大和,葛下郡,title
+K32G07,式上郡,大和,式上郡,title
+K32G08,式下郡,大和,式下郡,title
+K32G09,忍海郡,大和,忍海郡,title
+K32G10,宇智郡,大和,宇智郡,title
+K32G11,宇陀郡,大和,宇陀郡,title
+K32G12,高市郡,大和,高市郡,title
+K32G13,十市郡,大和,十市郡,title
+K32G14,山辺郡,大和,山辺郡,title
+K32G15,吉野郡,大和,吉野郡,title
+K33G01,名草郡,紀伊,名草郡,title
+K33G02,海部郡,紀伊,海部郡 (和歌山県),disambiguation
+K33G03,那賀郡,紀伊,那賀郡 (和歌山県),search
+K33G04,伊都郡,紀伊,伊都郡,title
+K33G05,有田郡,紀伊,有田郡,title
+K33G06,日高郡,紀伊,日高郡 (和歌山県),disambiguation
+K33G07,牟婁郡,紀伊,牟婁郡,title
+K34G01,錦部郡,河内,錦部郡,title
+K34G02,石川郡,河内,石川郡 (河内国),disambiguation
+K34G03,古市郡,河内,古市郡,title
+K34G04,安宿郡,河内,安宿郡,title
+K34G05,大県郡,河内,大県郡,title
+K34G06,高安郡,河内,高安郡,title
+K34G07,河内郡,河内,河内郡 (河内国),disambiguation
+K34G08,讃良郡,河内,讃良郡,title
+K34G09,茨田郡,河内,茨田郡,title
+K34G10,交野郡,河内,交野郡,title
+K34G11,若江郡,河内,若江郡,title
+K34G12,渋川郡,河内,渋川郡,title
+K34G13,志紀郡,河内,志紀郡,title
+K34G14,丹南郡,河内,丹南郡,title
+K34G15,丹北郡,河内,丹北郡,title
+K34G16,八上郡,河内,八上郡 (大阪府),disambiguation
+K35G01,東成郡,摂津,東成郡,title
+K35G02,西成郡,摂津,西成郡,title
+K35G03,住吉郡,摂津,住吉郡,title
+K35G04,島下郡,摂津,島下郡,title
+K35G05,島上郡,摂津,島上郡,title
+K35G06,豊島郡,摂津,豊島郡 (大阪府),disambiguation
+K35G07,能勢郡,摂津,能勢郡,title
+K35G08,八部郡,摂津,八部郡,title
+K35G09,菟原郡,摂津,菟原郡,title
+K35G10,武庫郡,摂津,武庫郡,title
+K35G11,川辺郡,摂津,川辺郡,title
+K35G12,有馬郡,摂津,有馬郡,title
+K36G01,大鳥郡,和泉,大鳥郡,title
+K36G02,和泉郡,和泉,和泉郡,title
+K36G03,南郡,和泉,南郡,title
+K36G04,日根郡,和泉,日根郡,title
+K37G01,美嚢郡,播磨,美嚢郡,title
+K37G02,明石郡,播磨,明石郡,title
+K37G03,加古郡,播磨,加古郡,title
+K37G04,印南郡,播磨,印南郡,title
+K37G05,加東郡,播磨,加東郡,title
+K37G06,多可郡,播磨,多可郡,title
+K37G07,加西郡,播磨,加西郡,title
+K37G08,神東郡,播磨,神東郡,title
+K37G09,神西郡,播磨,神西郡,title
+K37G10,飾東郡,播磨,飾東郡,title
+K37G11,飾西郡,播磨,飾西郡,title
+K37G12,揖東郡,播磨,揖東郡,title
+K37G13,揖西郡,播磨,揖西郡,title
+K37G14,赤穂郡,播磨,赤穂郡,title
+K37G15,佐用郡,播磨,佐用郡,title
+K37G16,宍粟郡,播磨,宍粟郡,title
+K38G01,上道郡,備前,上道郡,title
+K38G02,赤坂郡,備前,赤坂郡,title
+K38G03,御野郡,備前,御野郡,title
+K38G04,児島郡,備前,児島郡,title
+K38G05,邑久郡,備前,邑久郡,title
+K38G06,和気郡,備前,和気郡,title
+K38G07,磐梨郡,備前,磐梨郡,title
+K38G08,津高郡,備前,津高郡,title
+K39G01,都宇郡,備中,都宇郡,title
+K39G02,窪屋郡,備中,窪屋郡,title
+K39G03,小田郡,備中,小田郡,title
+K39G04,阿賀郡,備中,阿賀郡,title
+K39G05,後月郡,備中,後月郡,title
+K39G06,浅口郡,備中,浅口郡,title
+K39G07,賀陽郡,備中,賀陽郡,title
+K39G08,下道郡,備中,下道郡,title
+K39G09,上房郡,備中,上房郡,title
+K39G10,哲多郡,備中,哲多郡,title
+K39G11,川上郡,備中,川上郡 (岡山県),search
+K40G01,御調郡,備後,御調郡,title
+K40G02,甲奴郡,備後,甲奴郡,title
+K40G03,世羅郡,備後,世羅郡,title
+K40G04,三谿郡,備後,三谿郡,title
+K40G05,奴可郡,備後,奴可郡,title
+K40G06,三上郡,備後,三上郡,title
+K40G07,三次郡,備後,三次郡,title
+K40G08,恵蘇郡,備後,恵蘇郡,title
+K40G09,深津郡,備後,深津郡,title
+K40G10,沼隈郡,備後,沼隈郡,title
+K40G11,芦田郡,備後,芦田郡,title
+K40G12,品治郡,備後,品治郡,title
+K40G13,安那郡,備後,安那郡,title
+K40G14,神石郡,備後,神石郡,title
+K41G01,東北条郡,美作,東北条郡,title
+K41G02,大庭郡,美作,大庭郡,title
+K41G03,吉野郡,美作,吉野郡 (美作国),disambiguation
+K41G04,勝北郡,美作,勝北郡,title
+K41G05,英田郡,美作,英田郡,title
+K41G06,西々条郡,美作,西西条郡,title
+K41G07,真島郡,美作,真島郡,title
+K41G08,勝南郡,美作,勝南郡,title
+K41G09,久米北条郡,美作,久米北条郡,title
+K41G10,東南条郡,美作,東南条郡,title
+K41G11,久米南条郡,美作,久米南条郡,title
+K41G12,西北条郡,美作,西北条郡,title
+K42G01,沼田郡,安芸,沼田郡,title
+K42G02,安芸郡,安芸,安芸郡 (広島県),disambiguation
+K42G03,佐伯郡,安芸,佐伯郡,title
+K42G04,山県郡,安芸,山県郡,title
+K42G05,高田郡,安芸,高田郡,title
+K42G06,高宮郡,安芸,高宮郡,title
+K42G07,賀茂郡,安芸,賀茂郡 (広島県),search
+K42G08,豊田郡,安芸,豊田郡,title
+K43G01,桑田郡,丹波,桑田郡,title
+K43G02,船井郡,丹波,船井郡,title
+K43G03,何鹿郡,丹波,何鹿郡,title
+K43G04,天田郡,丹波,天田郡,title
+K43G05,氷上郡,丹波,氷上郡,title
+K43G06,多紀郡,丹波,多紀郡,title
+K44G01,熊野郡,丹後,熊野郡,title
+K44G02,中郡,丹後,中郡 (京都府),disambiguation
+K44G03,竹野郡,丹後,竹野郡 (京都府),disambiguation
+K44G04,与謝郡,丹後,与謝郡,title
+K44G05,加佐郡,丹後,加佐郡,title
+K45G01,朝来郡,但馬,朝来郡,title
+K45G02,養父郡,但馬,養父郡 (兵庫県),disambiguation
+K45G03,二方郡,但馬,二方郡,title
+K45G04,七美郡,但馬,七美郡,title
+K45G05,気多郡,但馬,気多郡 (兵庫県),disambiguation
+K45G06,城崎郡,但馬,城崎郡,title
+K45G07,美含郡,但馬,美含郡,title
+K45G08,出石郡,但馬,出石郡,title
+K46G01,岩井郡,因幡,岩井郡,title
+K46G02,法美郡,因幡,法美郡,title
+K46G03,八東郡,因幡,八東郡,title
+K46G04,八上郡,因幡,八上郡 (鳥取県),disambiguation
+K46G05,智頭郡,因幡,智頭郡,title
+K46G06,邑美郡,因幡,邑美郡,title
+K46G07,高草郡,因幡,高草郡,title
+K46G08,気多郡,因幡,気多郡 (鳥取県),disambiguation
+K47G01,河村郡,伯耆,河村郡,title
+K47G02,久米郡,伯耆,久米郡 (鳥取県),disambiguation
+K47G03,八橋郡,伯耆,八橋郡,title
+K47G04,汗入郡,伯耆,汗入郡,title
+K47G05,会見郡,伯耆,会見郡,title
+K47G06,日野郡,伯耆,日野郡,title
+K48G01,島根郡,出雲,島根郡,title
+K48G02,秋鹿郡,出雲,秋鹿郡,title
+K48G03,楯縫郡,出雲,楯縫郡,title
+K48G04,出雲郡,出雲,出雲郡,title
+K48G05,神門郡,出雲,神門郡,title
+K48G06,飯石郡,出雲,飯石郡,title
+K48G07,仁多郡,出雲,仁多郡,title
+K48G08,大原郡,出雲,大原郡,title
+K48G09,能義郡,出雲,能義郡,title
+K48G10,意宇郡,出雲,意宇郡,title
+K49G01,海士郡,隠岐,海士郡,title
+K49G02,知夫郡,隠岐,知夫郡,title
+K49G03,穏地郡,隠岐,穏地郡,title
+K49G04,周吉郡,隠岐,周吉郡,title
+K50G01,安濃郡,石見,安濃郡 (島根県),disambiguation
+K50G02,邇摩郡,石見,邇摩郡,title
+K50G03,邑智郡,石見,邑智郡,title
+K50G04,那賀郡,石見,那賀郡 (島根県),search
+K50G05,美濃郡,石見,美濃郡,title
+K50G06,鹿足郡,石見,鹿足郡,title
+K51G01,大島郡,周防,大島郡 (山口県),disambiguation
+K51G02,玖珂郡,周防,玖珂郡,title
+K51G03,熊毛郡,周防,熊毛郡 (山口県),disambiguation
+K51G04,都濃郡,周防,都濃郡,title
+K51G05,佐波郡,周防,佐波郡 (山口県),search
+K51G06,吉敷郡,周防,吉敷郡,title
+K52G01,阿武郡,長門,阿武郡,title
+K52G02,見島郡,長門,,not_found
+K52G03,大津郡,長門,大津郡,title
+K52G04,美禰郡,長門,美禰郡,title
+K52G05,厚狭郡,長門,厚狭郡,title
+K52G06,豊浦郡,長門,豊浦郡,title
+K53G01,津名郡,淡路,津名郡,title
+K53G02,三原郡,淡路,三原郡,title
+K54G01,名東郡,阿波,名東郡,title
+K54G02,名西郡,阿波,名西郡,title
+K54G03,板野郡,阿波,板野郡,title
+K54G04,阿波郡,阿波,阿波郡,title
+K54G05,麻植郡,阿波,麻植郡,title
+K54G06,美馬郡,阿波,美馬郡,title
+K54G07,三好郡,阿波,三好郡,title
+K54G08,海部郡,阿波,海部郡 (徳島県),disambiguation
+K54G09,那賀郡,阿波,那賀郡,title
+K54G10,勝浦郡,阿波,勝浦郡,title
+K55G01,香川郡,讃岐,香川郡,title
+K55G02,三野郡,讃岐,三野郡,title
+K55G03,豊田郡,讃岐,豊田郡 (讃岐国),disambiguation
+K55G04,小豆郡,讃岐,小豆郡,title
+K55G05,大内郡,讃岐,大内郡,title
+K55G06,那珂郡,讃岐,那珂郡 (讃岐国),disambiguation
+K55G07,寒川郡,讃岐,寒川郡 (香川県),disambiguation
+K55G09,鵜足郡,讃岐,鵜足郡,title
+K55G10,山田郡,讃岐,山田郡 (香川県),disambiguation
+K55G11,三木郡,讃岐,三木郡,title
+K55G12,多度郡,讃岐,多度郡,title
+K55G13,阿野郡,讃岐,阿野郡,title
+K56G01,宇摩郡,伊予,宇摩郡,title
+K56G02,新居郡,伊予,新居郡,title
+K56G03,周布郡,伊予,周布郡,title
+K56G04,桑村郡,伊予,桑村郡,title
+K56G05,越智郡,伊予,越智郡,title
+K56G06,野間郡,伊予,野間郡,title
+K56G07,風早郡,伊予,風早郡,title
+K56G08,和気郡,伊予,和気郡 (伊予国),disambiguation
+K56G09,温泉郡,伊予,温泉郡,title
+K56G10,久米郡,伊予,久米郡 (愛媛県),disambiguation
+K56G11,浮穴郡,伊予,浮穴郡,title
+K56G12,伊予郡,伊予,伊予郡,title
+K56G13,喜多郡,伊予,喜多郡,title
+K56G14,宇和郡,伊予,宇和郡,title
+K57G01,安芸郡,土佐,安芸郡 (高知県),disambiguation
+K57G02,香美郡,土佐,香美郡,title
+K57G03,長岡郡,土佐,長岡郡,title
+K57G04,土佐郡,土佐,土佐郡,title
+K57G05,吾川郡,土佐,吾川郡,title
+K57G06,高岡郡,土佐,高岡郡,title
+K57G07,幡多郡,土佐,幡多郡,title
+K58G01,宇佐郡,豊前,宇佐郡,title
+K58G02,下毛郡,豊前,下毛郡,title
+K58G03,企救郡,豊前,企救郡,title
+K58G04,田川郡,豊前,田川郡,title
+K58G05,京都郡,豊前,京都郡,title
+K58G06,仲津郡,豊前,仲津郡,title
+K58G07,築城郡,豊前,築城郡,title
+K58G08,上毛郡,豊前,上毛郡,title
+K59G01,国東郡,豊後,国東郡,title
+K59G02,速見郡,豊後,速見郡,title
+K59G03,大分郡,豊後,大分郡,title
+K59G04,海部郡,豊後,海部郡 (豊後国),disambiguation
+K59G05,大野郡,豊後,大野郡 (大分県),disambiguation
+K59G06,直入郡,豊後,直入郡,title
+K59G07,玖珠郡,豊後,玖珠郡,title
+K59G08,日田郡,豊後,日田郡,title
+K60G01,壱岐郡,壱岐,壱岐郡,title
+K60G02,石田郡,壱岐,石田郡,title
+K61G01,上県郡,対馬,上県郡,title
+K61G02,下県郡,対馬,下県郡,title
+K62G01,糟屋郡,筑前,糟屋郡,title
+K62G02,宗像郡,筑前,宗像郡,title
+K62G03,遠賀郡,筑前,遠賀郡,title
+K62G04,鞍手郡,筑前,鞍手郡,title
+K62G05,穂波郡,筑前,穂波郡,title
+K62G06,嘉麻郡,筑前,嘉麻郡,title
+K62G07,上座郡,筑前,上座郡,title
+K62G08,下座郡,筑前,下座郡,title
+K62G09,夜須郡,筑前,夜須郡,title
+K62G10,御笠郡,筑前,御笠郡,title
+K62G11,那珂郡,筑前,那珂郡 (筑前国),disambiguation
+K62G12,席田郡,筑前,席田郡 (福岡県),disambiguation
+K62G13,早良郡,筑前,早良郡,title
+K62G14,志摩郡,筑前,志摩郡 (福岡県),disambiguation
+K62G15,怡土郡,筑前,怡土郡,title
+K63G01,三潴郡,筑後,三潴郡,title
+K63G02,山門郡,筑後,山門郡,title
+K63G03,三池郡,筑後,三池郡,title
+K63G04,下妻郡,筑後,下妻郡,title
+K63G05,上妻郡,筑後,上妻郡,title
+K63G06,生葉郡,筑後,生葉郡,title
+K63G07,竹野郡,筑後,竹野郡 (福岡県),disambiguation
+K63G08,山本郡,筑後,山本郡 (福岡県),disambiguation
+K63G09,御井郡,筑後,御井郡,title
+K63G10,御原郡,筑後,御原郡,title
+K64G01,佐賀郡,肥前,佐賀郡,title
+K64G02,神埼郡,肥前,神埼郡,title
+K64G03,基肄郡,肥前,基肄郡,title
+K64G04,養父郡,肥前,養父郡 (佐賀県),disambiguation
+K64G05,三根郡,肥前,三根郡,title
+K64G06,小城郡,肥前,小城郡,title
+K64G07,杵島郡,肥前,杵島郡,title
+K64G08,藤津郡,肥前,藤津郡,title
+K64G09,松浦郡,肥前,松浦郡,title
+K64G10,彼杵郡,肥前,彼杵郡,title
+K64G11,高来郡,肥前,高来郡,title
+K65G01,飽田郡,肥後,飽田郡,title
+K65G02,詫麻郡,肥後,託麻郡,title
+K65G03,上益城郡,肥後,上益城郡,title
+K65G04,下益城郡,肥後,下益城郡,title
+K65G05,宇土郡,肥後,宇土郡,title
+K65G06,八代郡,肥後,八代郡,title
+K65G07,葦北郡,肥後,葦北郡,title
+K65G08,玉名郡,肥後,玉名郡,title
+K65G09,山本郡,肥後,山本郡 (熊本県),disambiguation
+K65G10,菊池郡,肥後,菊池郡,title
+K65G11,合志郡,肥後,合志郡,title
+K65G12,山鹿郡,肥後,山鹿郡,title
+K65G13,阿蘇郡,肥後,阿蘇郡,title
+K65G14,球磨郡,肥後,球磨郡,title
+K65G15,天草郡,肥後,天草郡,title
+K66G01,臼杵郡,日向,臼杵郡,title
+K66G02,那珂郡,日向,那珂郡 (日向国),disambiguation
+K66G03,児湯郡,日向,児湯郡,title
+K66G04,宮崎郡,日向,宮崎郡,title
+K66G05,諸県郡,日向,諸県郡,title
+K67G01,姶良郡,大隅,姶良郡,title
+K67G02,肝属郡,大隅,肝属郡,title
+K67G03,菱刈郡,大隅,菱刈郡,title
+K67G04,桑原郡,大隅,桑原郡,title
+K67G05,大隅郡,大隅,大隅郡,title
+K67G06,囎唹郡,大隅,囎唹郡,title
+K67G07,熊毛郡,大隅,熊毛郡 (鹿児島県),disambiguation
+K67G08,馭謨郡,大隅,馭謨郡,title
+K68G01,伊佐郡,薩摩,伊佐郡,title
+K68G02,薩摩郡,薩摩,薩摩郡,title
+K68G03,日置郡,薩摩,日置郡,title
+K68G04,谿山郡,薩摩,谿山郡,title
+K68G05,揖宿郡,薩摩,揖宿郡,title
+K68G06,頴娃郡,薩摩,頴娃郡,title
+K68G07,鹿児島郡,薩摩,鹿児島郡,title
+K68G08,給黎郡,薩摩,給黎郡,title
+K68G09,甑島郡,薩摩,甑島郡,title
+K68G10,阿多郡,薩摩,阿多郡,title
+K68G11,川辺郡,薩摩,川辺郡 (鹿児島県),disambiguation
+K68G12,高城郡,薩摩,高城郡 (鹿児島県),disambiguation
+K68G13,出水郡,薩摩,出水郡,title
+K69G01,巌手郡,陸中,岩手郡,title
+K69G02,紫波郡,陸中,紫波郡,title
+K69G03,稗貫郡,陸中,稗貫郡,title
+K69G04,和賀郡,陸中,和賀郡,title
+K69G05,閉伊郡,陸中,閉伊郡,title
+K69G06,九戸郡,陸中,九戸郡,title
+K69G07,磐井郡,陸中,磐井郡,title
+K69G08,胆沢郡,陸中,胆沢郡,title
+K69G09,江刺郡,陸中,江刺郡,title
+K69G10,鹿角郡,陸中,鹿角郡,title
+K70G01,名取郡,陸前,名取郡,title
+K70G02,宮城郡,陸前,宮城郡,title
+K70G03,黒川郡,陸前,黒川郡,title
+K70G04,加美郡,陸前,加美郡,title
+K70G05,柴田郡,陸前,柴田郡,title
+K70G06,遠田郡,陸前,遠田郡,title
+K70G07,志田郡,陸前,志田郡,title
+K70G08,牡鹿郡,陸前,牡鹿郡,title
+K70G09,桃生郡,陸前,桃生郡,title
+K70G10,栗原郡,陸前,栗原郡,title
+K70G11,登米郡,陸前,登米郡,title
+K70G12,玉造郡,陸前,玉造郡,title
+K70G13,本吉郡,陸前,本吉郡,title
+K70G14,気仙郡,陸前,気仙郡,title
+K71G01,安達郡,岩代,安達郡,title
+K71G02,伊達郡,岩代,伊達郡,title
+K71G03,信夫郡,岩代,信夫郡,title
+K71G04,安積郡,岩代,安積郡,title
+K71G05,岩瀬郡,岩代,岩瀬郡,title
+K71G06,河沼郡,岩代,河沼郡,title
+K71G07,会津郡,岩代,会津郡,title
+K71G08,大沼郡,岩代,大沼郡,title
+K71G09,耶麻郡,岩代,耶麻郡,title
+K72G01,白河郡,磐城,白河郡,title
+K72G02,白川郡,磐城,白川郡,title
+K72G03,石川郡,磐城,石川郡,title
+K72G04,田村郡,磐城,田村郡,title
+K72G05,菊多郡,磐城,菊多郡,title
+K72G06,楢葉郡,磐城,楢葉郡,title
+K72G07,標葉郡,磐城,標葉郡,title
+K72G08,磐前郡,磐城,磐前郡,title
+K72G09,磐城郡,磐城,磐城郡,title
+K72G10,宇多郡,磐城,宇多郡,title
+K72G11,行方郡,磐城,行方郡 (福島県),disambiguation
+K72G12,刈田郡,磐城,刈田郡,title
+K72G13,伊具郡,磐城,伊具郡,title
+K72G14,亘理郡,磐城,亘理郡,title
+K73G01,村山郡,羽前,村山郡,title
+K73G02,最上郡,羽前,最上郡,title
+K73G03,置賜郡,羽前,置賜郡,title
+K73G04,田川郡,羽前,田川郡 (羽前国),disambiguation
+K74G01,飽海郡,羽後,飽海郡,title
+K74G02,秋田郡,羽後,秋田郡,title
+K74G03,河辺郡,羽後,河辺郡,title
+K74G04,由利郡,羽後,由利郡,title
+K74G05,仙北郡,羽後,仙北郡,title
+K74G06,雄勝郡,羽後,雄勝郡,title
+K74G07,平鹿郡,羽後,平鹿郡,title
+K74G08,山本郡,羽後,山本郡,title
