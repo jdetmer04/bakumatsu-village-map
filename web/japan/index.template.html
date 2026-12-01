@@ -1,4 +1,9 @@
 <title>Japan Village Holdings 1868</title>
+<meta name="description" content="Who held each of Japan's 66,581 villages on 25 January 1868, and its assessed rice yield (kokudaka): shogunate, 263 domains, 3,517 bannermen, temples and shrines. Bilingual English/Japanese map built from the 旧高旧領取調帳.">
+<meta property="og:title" content="Japan Village Holdings 1868">
+<meta property="og:description" content="Who held each village in Japan at the start of 1868, and its kokudaka: an explorable map of 66,581 villages.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f4c6e'/%3E%3Cpath d='M6 24h20M9 24V15l7-6 7 6v9M13 24v-5h6v5' stroke='%23f3f1ea' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +78,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 details.about summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 details.about { font-size: 12.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 details.about p { margin: 8px 0; }
+details.about a { color: var(--ai); }
 .credit { font-size: 11px; color: var(--muted); line-height: 1.5; }
 .zoomhint { position: absolute; z-index: 3; left: calc(var(--panel-w) + 16px); top: calc(14px + env(safe-area-inset-top, 0px)); background: rgb(36 30 22 / .82); color: #f3ecdc;
   font-size: 12.5px; padding: 6px 12px; border-radius: 999px; pointer-events: none; transition: opacity .2s; }
@@ -147,7 +153,10 @@ details.about p { margin: 8px 0; }
       outside: "Land outside the register (city cores, Ezo, Ryūkyū)",
       empty: "Zoom in and click any village to see every holder and its share of the rice assessment. Click a castle or a holder to light up all of its land. Each domain has its own shade; neighbouring domains never share one.",
       aboutHead: "About this map",
-      about: `<p><b>Kokudaka</b> is the official rice-yield assessment, measured in koku (about 180 litres of rice). It was the basis of taxes and rank. Holders and kokudaka come from the 1868 land register 旧高旧領取調帳 (Rekihaku database), as restored village by village in Honda's late-Edo village dataset (CODH). Hatamoto and temples are shown individually. Tax-exempt plots are listed but not counted as holders.</p>
+      about: `<p><b>Source.</b> Holders and kokudaka come from the 旧高旧領取調帳, a list of every village with its former holder and assessment, compiled by the Meiji government in its first years. It survives only in manuscript copies; the edition by Kimura Motoi is the basis of the Rekihaku database used here. Honda's late-Edo village dataset (CODH) matches each record to a village and corrects the holders back to the start of Keiō 4 (25 January 1868) from other references. That date is his reconstruction: his main documentation gives Keiō 4, one note gives Keiō 3, and he cautions that villages with unclear records may contain errors.</p>
+<p><b>Deliberate exceptions</b> (Honda's). Kokura and Hamada are shown with their former lands, although Chōshū had occupied Kokura's Kiku district and Hamada's home territory in the war of 1866. Shishido, abolished after the Tengu revolt and restored during the Boshin War, is shown with its former lands. Shirakawa is shown without a lord, as a transfer of lords had not yet taken place.</p>
+<p><b>Kokudaka</b> is the official assessment of a village's yield, measured in koku (about 180 litres of rice); it set taxes and rank. A village's total includes tax-exempt plots (mostly temple and shrine land), which are listed separately and not counted as holders. Hatamoto and temples are shown individually.</p>
+<p><b>How far to trust it.</b> Japanese Wikipedia's district articles list each village's holders, mostly from the same register. Of the 27,683 villages that can be matched (42% of all), 97.7% have the same holders as this map. Most of the other 2.3% are villages where Honda's reconstruction departs from the register as written, which Wikipedia follows, or where Wikipedia departs from the register; about 100 are unexplained. Because both sides rest on the register, this checks how the data was processed here. It cannot catch errors in the register or in Honda's corrections. Corrections are welcome: <a href="https://github.com/jdetmer04/bakumatsu-village-map/issues" target="_blank" rel="noopener">report an issue</a>. Methods and known issues are in the <a href="https://github.com/jdetmer04/bakumatsu-village-map/blob/main/NOTES.md" target="_blank" rel="noopener">project notes</a>.</p>
 <p>Village outlines are 2015 agricultural-settlement boundaries (MAFF) grouped into historical villages. Rivers, coasts and reclaimed land are modern. Where several villages share one outline, they could not be separated at that resolution. City cores (Edo, Ōsaka, Kyōto) had no farm settlements in 2015 and are not in the register; they are drawn as plain land, as are Ezo (Hokkaidō) and Ryūkyū. No border is drawn by hand.</p>
 <p>Provinces are those of January 1868. Mutsu and Dewa were split into seven provinces at the end of 1868; those later names are shown smaller inside them.</p>
 <p>Domains are coloured by status: tozama ("outside" lords) in ochres and olives, fudai (hereditary Tokugawa vassals) in blues, shinpan (Tokugawa relatives) in golds. Castle labels give the ruling house, status and official assessment (omotedaka) from the Japanese Wikipedia articles linked by CODH. The lord on 25 January 1868 was worked out from the lords' own articles; where that was uncertain it is marked.</p>
@@ -182,7 +191,10 @@ details.about p { margin: 8px 0; }
       outside: "取調帳の対象外の土地（城下の中心部・蝦夷地・琉球）",
       empty: "拡大して村をクリックすると、全ての領主と石高を表示します。城や領主名をクリックすると、その所領を全て強調表示します。藩ごとに色を分け、隣り合う藩は同じ色になりません。",
       aboutHead: "この地図について",
-      about: `<p>領主と石高は『旧高旧領取調帳』（国立歴史民俗博物館データベース）を、本田謙一氏の「幕末期近世村領域データ」（CODH）が村ごとに復元したもの。慶応4年正月時点。旗本・寺社は個別に表示。除地は一覧に載せるが、領主には数えない。</p>
+      about: `<p><b>典拠</b>　領主と石高は『旧高旧領取調帳』による。明治政府が明治初年に編纂した、村ごとの旧領主と石高の目録で、写本のみが伝わる（木村礎校訂、国立歴史民俗博物館データベース）。本田謙一氏の「幕末期近世村領域データ」（CODH）が各記録を村に対応させ、他の資料により慶応4年1月1日時点の領主に修正したものを用いる。この時点は同氏による復元で（同データの説明の一か所は慶応3年とする）、同氏も不明な村を含むため誤りがありうるとしている。</p>
+<p><b>意図的な例外</b>（本田氏による）　小倉藩・浜田藩は、第二次長州征伐で企救郡・本領を長州藩に占領されているが元の領分で示す。宍戸藩は天狗党の乱で改易、戊辰戦争中に復興したが元の領分で示す。白河藩は転封が未了のため無主とする。</p>
+<p><b>石高</b>　村の石高には除地（主に寺社地）を含む。除地は一覧に別記し、領主には数えない。旗本・寺社は個別に表示。</p>
+<p><b>信頼性</b>　日本語版Wikipediaの郡記事にある「幕末の知行」表（主に同じ取調帳にもとづく）と照合できる27,683村（全村の42%）のうち、97.7%で領主が一致する。残る2.3%の多くは、本田氏の復元が取調帳の記載と異なり、Wikipediaが取調帳に従う村か、Wikipediaが取調帳と異なる村で、原因不明は約100村。双方とも取調帳にもとづくため、これは加工の検証であり、取調帳や本田氏の補正の誤りは検出できない。誤りのご指摘は<a href="https://github.com/jdetmer04/bakumatsu-village-map/issues" target="_blank" rel="noopener">GitHubのissue</a>へ。方法と既知の問題は<a href="https://github.com/jdetmer04/bakumatsu-village-map/blob/main/NOTES.md" target="_blank" rel="noopener">NOTES</a>（英語）に記す。</p>
 <p>村の範囲は2015年農林業センサスの農業集落境界（農林水産省）を村単位にまとめたもの。河川・海岸線・埋立地は現代のもの。江戸・大坂・京の中心部は農業集落がなく取調帳にも載らないため、蝦夷地・琉球と同じく無地で示す。境界を手で描くことはしていない。</p>
 <p>国は慶応4年正月時点のもの。陸奥・出羽は同年末に七国に分割されたが、その国名は小さく併記する。</p>
 <p>藩の色は外様（黄土・オリーブ系）、譜代（青系）、親藩（金色系）。城の注記（家・区分・表高）はCODHがリンクする日本語版Wikipediaの藩記事、慶応4年正月の藩主は各藩主の記事による。</p>`,
@@ -275,7 +287,9 @@ details.about p { margin: 8px 0; }
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "CODH · Honda · Rekihaku · MAFF · GSI" }), "bottom-right");
 
   // castle icon and per-colour diagonal hatch sprites (made on demand, darker shade of the second holder's colour)
+  let styleReady = false;   // setLayoutProperty throws until then (isStyleLoaded() is also false while tiles load)
   map.once("style.load", () => {   // style.load, not load: "load" waits for every first tile, relief included
+    styleReady = true;
     const c = document.createElement("canvas"); c.width = c.height = 13; const g = c.getContext("2d");
     g.fillStyle = "#3d2f22"; g.fillRect(0, 0, 13, 13); g.fillStyle = "#fff"; g.fillRect(2.5, 2.5, 8, 8);
     map.addImage("castle", g.getImageData(0, 0, 13, 13), { pixelRatio: 1.3 });
@@ -366,8 +380,10 @@ details.about p { margin: 8px 0; }
     map.getSource("castles")?.setData({ type: "FeatureCollection", features: meta.castles.map((c) => ({ type: "Feature", geometry: { type: "Point", coordinates: [c.lon, c.lat] },
       properties: { id: c.id, koku: c.koku, name: lang === "ja" ? c.ja : c.en || c.ja,
         sub: [lang === "ja" ? c.house : c.house_en, st[c.status] || "", c.omotedaka ? t("omoShort", c.omotedaka) : ""].filter(Boolean).join(" · ") } })) });
-    map.setLayoutProperty("dlabels", "text-field", lang === "ja" ? ["get", "ja"] : ["coalesce", ["get", "en"], ["get", "ja"]]);
-    map.setLayoutProperty("vlabels", "text-field", lang === "ja" ? ["get", "nm"] : ["get", "rm"]);
+    if (styleReady) {   // a language switch before the style loads: style.load calls this again
+      map.setLayoutProperty("dlabels", "text-field", lang === "ja" ? ["get", "ja"] : ["coalesce", ["get", "en"], ["get", "ja"]]);
+      map.setLayoutProperty("vlabels", "text-field", lang === "ja" ? ["get", "nm"] : ["get", "rm"]);
+    }
     onZoom(); declutter();
   }
   const hint = $("#zoomhint");

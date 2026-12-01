@@ -144,11 +144,14 @@ From 大森 亘, 管理部総務課情報システム係, 国立歴史民俗博�
 |---|---|
 | 1. Publish the non-commercial web map publicly | OK |
 | 2. The map ships per-village holder and kokudaka files to visitors (`details/`, `search.json`) | OK |
-| 3. Redistribute the derived data (e.g. CSVs in a public repo) | Rekihaku cannot permit it. It is licensed only to distribute the data *as a database*, so rights in the underlying edition (Kimura Motoi's 旧高旧領取調帳) are not its to grant. Option (b) is appropriate: publish the code and the non-Rekihaku data on GitHub, keep Rekihaku-derived data off GitHub, and use it only in the web map |
+| 3. Redistribute the derived data (e.g. CSVs in a public repo) | Rekihaku cannot permit it: it is itself licensed only to distribute the data through the database (「当館もデータベースでの配信のみ許諾を受けている立場」). The reply does not say who holds the underlying rights; the Kimura Motoi edition (above) is our inference, not their statement. Option (b) is appropriate: publish the code and the non-Rekihaku data on GitHub, keep Rekihaku-derived data off GitHub, and use it only in the web map |
 | 4. We obtained the data through Honda's GitHub copy | No problem |
 | 5. Credit wording | A standard credit is fine; our existing credit line works |
 
 第15条 still applies: send them the map's URL when it goes live.
+
+The owner replied the same day (2026-11-30) accepting option (b) and promising the URL on launch. The inquiry had
+described the map as showing holders at 慶応4年1月1日, with a screenshot, so that framing is what Rekihaku approved.
 
 What follows for this project:
 - The code and the non-Rekihaku data are published openly. Rekihaku-derived data (holders, kokudaka, and anything

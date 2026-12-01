@@ -248,6 +248,21 @@ same 旧高旧領取調帳, so this tests our processing (village join, holder r
 - Remaining patterns worth a look: Kokura-Shinden (千束) land is folded into Kokura by Honda/CODH (25 villages);
   small Harima domains 安志 / 三日月 / 尼崎 / shogunal swapped (~40); 篠山 vs shogunal (23); 盛岡 vs 八戸 (17);
   関宿 vs hatamoto (14). Per-province figures: `data/interim/gun_check_provinces.csv`.
+- **Where the 2.3% comes from** (2026-12-01; 624 villages; per-village list with the register text in
+  `data/interim/gun_check_disagreements.csv`, Rekihaku-derived, not committed). Sorted by which side the register's
+  旧領名 text supports, by substring match, so the split is approximate:
+
+  | Cause | Villages | Share of 27,683 |
+  |---|---|---|
+  | Same holders except office/stipend land we don't classify | 83 | 0.30% |
+  | Register names Wikipedia's holder; Honda reassigned it for Keiō 4/1/1 (e.g. 森対馬守（三ヶ月藩）領分 → 安志 in 8 villages, 斗南藩 → 八戸) | 153 | 0.55% |
+  | Register names our holder; Wikipedia names another | 126 | 0.46% |
+  | Wikipedia lists a holder the register lacks (likely from 角川日本地名大辞典) | 126 | 0.46% |
+  | Checker misreads a footnote as a holder | 34 | 0.12% |
+  | Other: lord named instead of domain, renames the checker misses, mixed (e.g. 久世鎌吉 = hatamoto to Honda, 関宿 to Wikipedia) | 102 | 0.37% |
+
+  None traced to our own processing: in every sampled case our holder is Honda's. What this check cannot see is
+  where Honda and the register agree with each other and are both wrong.
 - ● (village contains temple/shrine land) agrees with "we have any religious record" for 88.9% of villages.
 
 ## Lords on Keiō 4/1/1 (`19_lord_candidates.py` → decisions → `12_enrich.py`)
@@ -274,8 +289,8 @@ The 2026-11-12 reading of Rekihaku's database rules left redistribution and open
 publishing the map, the per-village data files the map ships, redistributing derived data, getting the data via
 Honda's GitHub copy, and the credit wording. 大森 亘 (情報システム係) replied on 2026-11-30:
 - Map public, including `details/` and `search.json`: OK. Honda's copy as the source: no problem. Our credit line: fine.
-- Redistribution: not theirs to permit. Rekihaku is licensed only to distribute the data as a database, so rights in
-  the underlying edition (Kimura Motoi's 旧高旧領取調帳) are not its to grant. Code and non-Rekihaku data can go on
+- Redistribution: not theirs to permit. Rekihaku is itself licensed only to distribute the data through its database
+  (who holds the underlying rights is not stated; Kimura Motoi's edition is our guess). Code and non-Rekihaku data can go on
   GitHub; Rekihaku-derived data stays off it and is used only in the web map.
 - The database is in the public tier (一般公開, no registration), so only 第14–16条 apply: free, credit, non-commercial,
   and send the URL when the map goes live (第15条).
@@ -349,3 +364,14 @@ the panel shows the text either way. Hatamoto spanning 5 provinces are Kantō ba
 different people merged by name.
 Left as is: 174 non-domain holding rows have no English reading (mostly land Honda moved from a named domain to
 shogunal, e.g. 篠山藩 → 幕領; see "National holder check"); 3 MAFF settlements sit in two villages each.
+
+## Page text: accuracy pass (2026-12-01)
+"About this map" no longer calls the source "the 1868 land register". It now says (in both languages) that the
+旧高旧領取調帳 was compiled by the Meiji government in its first years and survives in manuscript copies; that the
+慶応4年1月1日 holders are Honda's reconstruction (his v2 README says 慶応3年1月1日 once, his data description and top
+README say 慶応4); his stated exceptions (小倉, 浜田, 宍戸 shown with former lands; 白河 without a lord); that village
+totals include tax-exempt plots; and that the 97.7% jawiki agreement checks our processing, not the register; it now also says where most of the other
+2.3% comes from (see "National holder check"). Links to
+the repo's issues page and these notes. Also: page metadata and a favicon, and a fix for a language switch made before
+the map style loaded (it threw, leaving the panel untranslated).
+
