@@ -323,6 +323,13 @@ details.about a { color: var(--ai); }
     return nameHTML(e.name, e.en);
   }
   function holderHTML(h, e) {   // a holding row can be more specific than its entity (a shogunal intendancy, say)
+    // A domain row shows the entity (Honda's 慶応4 holder, which the map colours by). Where the register's wording
+    // names another domain (森対馬守（三ヶ月藩） under 安志; later names such as 大泉藩 for 庄内), it is kept in small print.
+    if (lang === "ja" && e && e.type === "domain") {
+      const m = h[1].match(/（([^（）]*?)藩/) || h[1].match(/^(?:旧・)?([^（）・]*?)藩/), kana = (s) => s.replace(/[ヶケ]/g, "");
+      const other = m && !kana(e.name).includes(kana(m[1]));
+      return esc(e.name) + (other ? `<br><small style="color:var(--muted)">取調帳：${esc(h[1])}</small>` : "");
+    }
     if (lang === "ja") return esc(h[1]);
     if (e && e.type === "domain") return esc(e.en ? e.en[0] : h[1]);
     return nameHTML(h[1], ENT.names_en[h[1]] || (h[1] === e?.name ? e.en : null));

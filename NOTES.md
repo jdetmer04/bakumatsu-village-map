@@ -374,4 +374,9 @@ totals include tax-exempt plots; and that the 97.7% jawiki agreement checks our 
 2.3% comes from (see "National holder check"). Links to
 the repo's issues page and these notes. Also: page metadata and a favicon, and a fix for a language switch made before
 the map style loaded (it threw, leaving the panel untranslated).
+- The Japanese panel printed the register's wording for each domain row while the map colours by Honda's holder, so
+  e.g. 久崎村 read 「森対馬守（三ヶ月藩）」 on land shown as 安志 (~60 villages in 播磨, 摂津, 出雲). It now shows the
+  domain the map uses, with the register's wording in small print (「取調帳：…」) wherever that names another domain:
+  3,603 rows, mostly later names the register uses (大泉 = 庄内, 豊津 = 小倉, 斗南, 亀岡 = 亀山). English already showed
+  the domain the map uses.
 
