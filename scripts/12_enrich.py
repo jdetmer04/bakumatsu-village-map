@@ -19,7 +19,7 @@ import pandas as pd
 import pykakasi
 
 I, R, P = "data/interim", "data/raw", "data/processed"
-rec = pd.read_csv(f"{I}/holdings_v2_records.csv")
+rec = pd.read_csv(f"{I}/holdings_v2_records.csv", dtype={"reki_id": "Int64"})
 hold = pd.read_csv(f"{I}/holders.csv")
 han = pd.read_csv(f"{R}/codh_han/han-20250919.csv", dtype=str)
 va = pd.read_csv(f"{R}/honda_kyudaka/repo/02_kyudaka_v2.01/02_Appendix/04_RekihakuRecord_VID_AID.csv", encoding="cp932", dtype=str)

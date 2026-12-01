@@ -40,7 +40,7 @@ for traceability, but every such row now points to an individual `HT`/`RL` entit
 | `reki_旧領名` | Raw holder text from Rekihaku |
 | `tenure` | `fief` (84,300): an ordinary holding. `exempt` (11,571): 除地, a tax-exempt plot (mostly shrine and temple land, often 0 koku). It is **not a lordship and not counted as a holder**. `entrusted` (1,908): 預所, shogunal land administered by a domain or an official |
 | `administered_by`, `administered_by_text` | For `entrusted`: the administering domain's `H###` (if a domain) and the raw text |
-| `kokudaka` | Koku for this record. Taken from Rekihaku's **numeric** `旧高（1）`, not the text `旧高（2）` (see NOTES §5) |
+| `kokudaka` | Koku for this record. Taken from Rekihaku's **numeric** `旧高（1）`, not the text `旧高（2）` (see NOTES §5), except where the numeric value is 0 and the text is a plain positive number (41 records in 出雲) |
 | `koku_text` | Rekihaku's text value, including annotations such as `内…預処` |
 | `koku_source` | `rekihaku` (97,453) or `honda` (326: Honda's own figure, used where the Rekihaku value was missing or had to be split between rows) |
 | `reki_id` | Rekihaku record number (blank for the few Honda-only rows) |
@@ -133,7 +133,7 @@ checks of the `llm` rows found them mostly right, with occasional slips (吉祥�
 - **Geometry is modern.** Village shapes are 2015 agricultural settlements grouped by Honda. Boundaries are
   approximate, and urban areas with no settlements are gaps.
 - **About 9 records conflict inside Rekihaku** (numeric vs text kokudaka). They are flagged in NOTES §5 and not resolved.
-- **3,390 records are legitimately 0 koku** (高ナシ, 無高, or land measured in 坪).
+- **3,349 records are legitimately 0 koku** (高ナシ, 無高, or land measured in 坪).
 - `内…預処` annotations (part of a village entrusted) are kept in `koku_text` but not yet modelled as separate
   entrusted rows.
 - Romaji is generated automatically. Check `romaji_auto` before treating a reading as authoritative.

@@ -14,7 +14,9 @@ Layers in <out.gpkg>:
   provinces  units dissolved by province as of 1868-01; meiji: the seven Meiji provinces of the former 陸奥・出羽
   districts  units dissolved by 郡ID
   castles    CODH 藩代表点 for domains that hold land in the register
-Usage: 20_national_layers.py <out.gpkg> [--redo <layer> …]   (layers already in out.gpkg are kept unless redone)
+Usage: 20_national_layers.py <out.gpkg> [--resume] [--redo <layer> …]
+  By default every layer is rebuilt. --resume keeps layers already in out.gpkg (to finish an interrupted build);
+  --redo implies --resume and rebuilds the named layers only. Use either only when holdings.csv has not changed.
 """
 import glob, sys, time
 import geopandas as gpd, numpy as np, pandas as pd
@@ -55,9 +57,12 @@ def dissolve(by, cols):
     d = v.dissolve(by=by, aggfunc="first").reset_index()[[by] + cols + ["geometry"]]
     return clean(d)
 
-# Each layer is written as soon as it is built and skipped on a rerun, so an interrupted build resumes. (A national
+# Each layer is written as soon as it is built, so an interrupted build can resume (--resume). A plain run starts from
+# an empty file: keeping old layers by default let a rerun after a data fix silently ship stale holders. (A national
 # build peaks at ~5 GB with the unit table loaded.)
 import os, pyogrio
+resume = "--resume" in sys.argv or "--redo" in sys.argv
+if not resume and os.path.exists(out): os.remove(out)
 done = set(pyogrio.list_layers(out)[:, 0]) if os.path.exists(out) else set()
 done -= set(sys.argv[sys.argv.index("--redo") + 1:]) if "--redo" in sys.argv else set()   # --redo land outside …
 def layer(name, make):

@@ -9,7 +9,7 @@ Status as of 2026-11-12: stages 0–2 done. Nothing rendered beyond one diagnost
   strings. All 286 map cleanly to CODH IDs: 263 domains → 藩ID `H###`, and 18 non-domain categories
   → `O##` (幕領, 旗本領分, 社寺領, …).
 - **Village-level kokudaka is recoverable**, and we can rebuild it more accurately than CODH's published
-  numbers (see §5). Total = **31.84M koku**, which is consistent with the known 旧高旧領 total (~30–32M).
+  numbers (see §5). Total = **31.87M koku** (31.84M before the 出雲 fix of 2026-12-01), which is consistent with the known 旧高旧領 total (~30–32M).
 - **Polygons are recoverable without CODH's vector tiles.** Honda maps MAFF 2015 農業集落 KEYs to village
   units. All 59,808 units get geometry, and every one of the 66,517 positioned village points falls inside
   its own polygon.
@@ -76,7 +76,8 @@ Cross-checked against CODH's per-village 石高 for the 55,178 single-holder vil
 - 181 are annotated values such as `２６８５．７５９・内１６３．２５８預処` that Honda/CODH parse as **0**. Ours are correct.
 - 34 are Rekihaku "village total + per-holder sub-rows" that Honda/CODH **double-count**. Ours are correct.
 - About 9 are genuine conflicts inside Rekihaku, e.g. K16G02S00158 numeric 1822 vs text 182. I flagged them and did not resolve them.
-- 3,390 records are 0 koku legitimately (高ナシ, 無高, or measured in 坪 for land without a yield).
+- *(2026-12-01)* This count missed 41 records in 出雲 whose numeric value is 0 while the text holds a plain number; they read as 0 here. 02 now takes the text there (+27,291 koku), and 185 differences remain. See "Pipeline review" below.
+- 3,349 records are 0 koku legitimately (高ナシ, 無高, or measured in 坪 for land without a yield; 3,390 before the 出雲 fix).
 
 Some annotations carry meaning I haven't modelled yet. `内…預処` means part of the village is 預所
 (shogunal land administered by a domain). That could be a nice later layer.
@@ -317,3 +318,34 @@ from Wikipedia and CODH and share-alike leaves no more permissive choice (`DATA_
 no single licence: village outlines CC BY-SA, holders and kokudaka non-commercial (Rekihaku). This replaces "Map: CC
 BY-SA 4.0" on both pages and the bare "CC BY-SA 4.0" in the render credit. The 4 `han_lords_reviewed.csv` notes that
 quoted a lord's title from 旧領名 now say only that the house matches the Rekihaku record.
+
+## Pipeline review (2026-12-01)
+A pass over 02–22 looking for silent data errors, testing each join and total against the outputs rather than reading
+code alone. Fixed:
+- **出雲 kokudaka read as 0.** 41 Rekihaku records have 0 in the numeric 旧高（1） but a plain number in the text column.
+  02 now uses the text when the numeric value is 0 and the text is a positive number: +27,291 koku (松江 +13,746 to
+  280,911; 広瀬 +8,850; 母里 +4,063; 不明 +632). National total 31,841,665 → 31,868,956. Everything else in
+  `holdings.csv` is unchanged. Negative texts (美濃, deductions) and annotated ones (無高〔高…〕, 不記・…カ) stay 0.
+- **03's CODH cross-check printed the gap but nobody read it.** It now prints a WARNING for any village × holder that is
+  0 here but has koku in CODH. After the fix it reports none.
+- **A rerun of 20 kept stale layers.** Layers already in `japan.gpkg` were skipped unless `--redo` was given, and
+  `run_pipeline.sh` never gave it, so a data fix would not have reached the map. 20 now rebuilds by default; `--resume`
+  is opt-in.
+- **Koku with or without tax-exempt plots.** The map tiles counted fief land only, while the click panel and the
+  national total included 除地 (29,456 koku nationally; 3,454 villages differed, by up to 917 koku). Decided: include
+  exempt koku everywhere. The panel says so, e.g. "1,234 koku, including 12 tax-exempt". Largest-holder colouring and
+  shares still use fief land only.
+- Smaller: holders with equal koku came out in a different order on each build (now tie-broken by entity ID);
+  `reki_id` was written as `3931.0`; 22 would have written invalid JSON (`NaN`) for a village with no total (none today).
+
+Checked and sound: no join drops or duplicates rows (all 66,581 villages, 97,779 records, 15,419 entities and 59,808
+polygons accounted for); holdings, village and entity totals agree; the 59 Rekihaku records Honda split across several
+rows sum exactly to the original; all 8 domains whose status line names two statuses get the right final one (松代,
+officially 外様 with 譜代 rank, shows as fudai: a judgement call); every polygon has click details and every search
+entry has coordinates.
+Also checked: 106 of 1,908 entrusted (預所) records (45,790 koku) have no administering domain ID, nearly all rightly so
+(magistrates such as 神奈川奉行 and 浦賀奉行, or individual intendants); only 高知 is a domain the name lookup misses, and
+the panel shows the text either way. Hatamoto spanning 5 provinces are Kantō bannermen with scattered fiefs, not
+different people merged by name.
+Left as is: 174 non-domain holding rows have no English reading (mostly land Honda moved from a named domain to
+shogunal, e.g. 篠山藩 → 幕領; see "National holder check"); 3 MAFF settlements sit in two villages each.

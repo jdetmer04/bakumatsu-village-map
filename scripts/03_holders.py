@@ -37,6 +37,12 @@ d = (cv.codh_koku - cv.kokudaka).abs()
 print("\nCODH cross-check: rows", len(cv), "| matched", cv.kokudaka.notna().sum(), "| |diff|<=0.01:", (d <= 0.01).sum(), "| diff>0.01:", (d > 0.01).sum())
 print(cv[d > 0.01].assign(diff=cv.codh_koku - cv.kokudaka).sort_values("diff", key=abs, ascending=False).head(8).to_string())
 print("CODH total over listed rows:", round(cv.codh_koku.sum()), "| ours:", round(cv.kokudaka.sum()))
+# Our zero where CODH has a value is the signature of a koku value lost in 02 (the 出雲 rows were found this way).
+# CODH lower than ours is expected (it zeroes annotated texts and double-counts some sub-rows, NOTES §5).
+lost = cv[(cv.kokudaka == 0) & (cv.codh_koku > 0)]
+if len(lost):
+    print(f"WARNING: {len(lost)} village×holder rows are 0 here but {round(lost.codh_koku.sum())} koku in CODH; check 02:")
+    print(lost.groupby("holder").codh_koku.agg(["size", "sum"]).round().sort_values("sum", ascending=False).head(8).to_string())
 
 hm.to_csv(f"{out_dir}/holders.csv", index=False)
 hold.to_csv(holdings_csv, index=False)

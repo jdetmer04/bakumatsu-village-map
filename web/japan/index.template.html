@@ -157,6 +157,7 @@ details.about p { margin: 8px 0; }
       shared: (n) => `${n} villages in one outline`,
       sharedNote: "These villages share one modern settlement outline, so the map cannot draw them separately. Their holdings are listed one by one.",
       uncertain: " (reading uncertain)", koku: (x) => `${fmt(x)} koku`,
+      kokuEx: (x, y) => `${fmt(x)} koku, including ${fmtSmall(y)} tax-exempt`,
       holders: (n) => `${n} holder${n === 1 ? "" : "s"}`, exemptN: (n) => `${n} tax-exempt plot${n === 1 ? "" : "s"}`,
       exempt: "Tax-exempt plot, not a lordship", entrusted: (who) => `Shogunal land run by ${who}`,
       district: (d, p) => (d ? `${d} District` : "") + (p ? `, ${p}` : ""),
@@ -190,6 +191,7 @@ details.about p { margin: 8px 0; }
       shared: (n) => `${n}村が同じ範囲`,
       sharedNote: "これらの村は現代の同じ集落範囲に含まれるため、分けて描けません。所領は村ごとに一覧にしています。",
       uncertain: "（よみ不確実）", koku: (x) => `${fmt(x)}石`,
+      kokuEx: (x, y) => `${fmt(x)}石（うち除地${fmtSmall(y)}石）`,
       holders: (n) => `領主${n}`, exemptN: (n) => `除地${n}`,
       exempt: "除地", entrusted: (who) => `預所 · ${who}`,
       district: (d, p) => [p, d].filter(Boolean).join(" "),
@@ -205,6 +207,7 @@ details.about p { margin: 8px 0; }
     },
   };
   function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+  function fmtSmall(x) { return x < 10 ? (+x.toFixed(1)).toString() : fmt(x); }   // small exempt plots: 0.4, not 0
   function man(x) { return x >= 1e4 ? `${+(x / 1e4).toFixed(2)}万石` : `${fmt(x)}石`; }
   const t = (k, ...a) => { const v = T[lang][k]; return typeof v === "function" ? v(...a) : v; };
 
@@ -418,8 +421,9 @@ details.about p { margin: 8px 0; }
     if (multi) html += `<p class="note">${esc(t("sharedNote"))}</p>`;
     for (const v of vs) {
       const fief = v.h.filter((h) => h[2] !== "exempt");
+      const exk = v.h.reduce((s, h) => s + (h[2] === "exempt" ? h[3] : 0), 0);   // v.k includes it
       const hcount = new Set(fief.map((h) => h[0])).size, nex = v.h.length - fief.length;
-      html += `${multi ? `<h3>${esc(vname(v))}</h3>` : ""}<div class="facts"><span class="fact">${esc(t("koku", v.k))}</span><span class="fact">${esc(t("holders", hcount))}</span>${nex ? `<span class="fact">${esc(t("exemptN", nex))}</span>` : ""}</div>`;
+      html += `${multi ? `<h3>${esc(vname(v))}</h3>` : ""}<div class="facts"><span class="fact">${esc(exk >= 0.05 ? t("kokuEx", v.k, exk) : t("koku", v.k))}</span><span class="fact">${esc(t("holders", hcount))}</span>${nex ? `<span class="fact">${esc(t("exemptN", nex))}</span>` : ""}</div>`;
       html += `<table><tbody>${v.h.map((h) => {
         const e = ENT.entities[h[0]] || {}; const share = v.k > 0 ? h[3] / v.k : 0;
         const tag = h[2] === "exempt" ? `<span class="tag exempt">${esc(t("exempt"))}</span>`

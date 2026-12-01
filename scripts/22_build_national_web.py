@@ -6,7 +6,8 @@ Outputs into <out_dir>:
                       blocks 4–9 (largest holder, dissolved), villages 10–13, vlabels 11–13 (village label points),
                       provinces 4–13, meiji 6–13, districts 7–13, dlabels 7–13
                     Village fields: aid, f/h (fill and hatch colour), t (legend class), k (largest holder), hs ("|id|id|":
-                    every fief holder, so the page can highlight any holder with one style expression), nm, rm, koku, nh
+                    every fief holder, so the page can highlight any holder with one style expression), nm, rm, nh,
+                    koku (all records, tax-exempt plots included)
   relief.pmtiles    from 21_relief.py (not written here)
   details/K##.json  per province (国ID = first 3 characters of the AID): villages, readings, every holding record
   entities.json     every holder entity (house, status, 表高, lord, English name, bbox of its land) + English names
@@ -80,7 +81,10 @@ v["k"] = v.key1.fillna(""); v["hs"] = v.hs.fillna("")
 v["nm"] = v.村名.fillna("")
 VC = pd.read_csv("data/processed/villages.csv")
 v["rm"] = v.AID.map(VC.dropna(subset=["romaji"]).groupby("AID").romaji.agg(" · ".join)).fillna("")
-v["koku"] = v.koku_total.fillna(0).round().astype(int); v["nh"] = v.n_holders.fillna(0).astype(int)
+# Village koku includes tax-exempt plots (除地), as the click panel and the national total do; 20's koku_total and
+# shares count fief land only, which is what the largest-holder colouring needs.
+KALL = pd.read_csv("data/processed/holdings.csv", usecols=["AID", "kokudaka"]).groupby("AID").kokudaka.sum()
+v["koku"] = v.AID.map(KALL).fillna(0).round().astype(int); v["nh"] = v.n_holders.fillna(0).astype(int)
 villages = v[["AID", "f", "h", "t", "k", "hs", "nm", "rm", "koku", "nh", "geometry"]].rename(columns={"AID": "aid"})
 vlabels = villages[["aid", "nm", "rm", "koku", "geometry"]].copy(); vlabels["geometry"] = v.geometry.representative_point()
 bf = [colour(k, t) for k, t in zip(blocks.key1, blocks.type1)]
@@ -119,14 +123,15 @@ log("japan.pmtiles", round(os.path.getsize(f"{out}/japan.pmtiles") / 1e6, 1), "M
 # ---- details (per province), search ------------------------------------------------------------------------------------------
 H = pd.read_csv("data/processed/holdings.csv")
 cen = v.set_index("AID").geometry.representative_point().to_crs(4326)
-Hv = dict(tuple(H.sort_values("kokudaka", ascending=False).groupby("VID")))
+# Largest first; ties broken by entity ID so rebuilds produce identical files
+Hv = dict(tuple(H.sort_values(["kokudaka", "entity_id"], ascending=[False, True], kind="stable").groupby("VID")))
 shards = {}
 for aid, vg in VC.groupby("AID"):
     vs = []
     for r in vg.itertuples():
         hh = Hv.get(r.VID)
         vs.append({"n": r.村名 if isinstance(r.村名, str) else "", "y": r.よみ if isinstance(r.よみ, str) else "", "r": r.romaji if isinstance(r.romaji, str) else "",
-                   "ra": int(r.romaji_auto), "k": round(float(r.koku_total or 0), 3),
+                   "ra": int(r.romaji_auto), "k": round(float(r.koku_total) if pd.notna(r.koku_total) else 0.0, 3),
                    "h": [] if hh is None else [[x.entity_id, x.holder_name if isinstance(x.holder_name, str) and x.holder_name else x.honda_holder,
                          x.tenure, round(float(x.kokudaka), 3), x.administered_by_text if isinstance(x.administered_by_text, str) else ""]
                         for x in hh.itertuples()]})

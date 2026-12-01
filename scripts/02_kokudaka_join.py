@@ -3,9 +3,10 @@
 Follows 03_src/02_src/01_JoinData_20240707.R (石高Flag==0 -> take Rekihaku value, else Honda's own),
 with one deliberate deviation: Honda parses the text field 旧高（2）, which turns annotated values
 (e.g. "２８１．７０６０・〔新田　５．４６８０〕") into 0. We use the numeric 旧高（1） instead (float32 in the
-source, so rounded to 3 dp) and keep the original text in koku_text.
+source, so rounded to 3 dp) and keep the original text in koku_text. Where the numeric column is 0 but the text is a
+plain positive number, the text is used (see below).
 """
-import sys
+import sys, unicodedata
 import pandas as pd
 
 R, out = sys.argv[1], sys.argv[2]
@@ -19,6 +20,14 @@ rk = rk[pd.to_numeric(rk.reki_id, errors="coerce").notna()].copy()
 rk["reki_id"] = rk.reki_id.astype(int)
 assert rk.reki_id.is_unique and len(rk) == 97359, len(rk)
 rk["koku1"] = pd.to_numeric(rk.koku1, errors="coerce").round(3)
+# A few rows have 0 in the numeric column but a plain number in the text (41 in 出雲, mostly 松江藩: ~27,300 koku).
+# Take the text there. Negative texts (美濃, deductions) and annotated ones (無高〔高…〕, 不記・…カ) stay 0.
+text_num = pd.to_numeric(rk.koku_text.map(lambda s: unicodedata.normalize("NFKC", s).strip() if isinstance(s, str) else s),
+                         errors="coerce").round(3)
+from_text = rk.koku1.fillna(0).eq(0) & text_num.gt(0)
+rk.loc[from_text, "koku1"] = text_num[from_text]
+print("numeric koku 0 but text a positive number (text used):", from_text.sum(), "| koku", round(text_num[from_text].sum()),
+      "|", rk.loc[from_text, "reki_国"].value_counts().to_dict())
 
 br["reki_id"] = pd.to_numeric(br["番号.1"], errors="coerce").astype("Int64")
 m = br.merge(rk, on="reki_id", how="left", validate="m:1")
