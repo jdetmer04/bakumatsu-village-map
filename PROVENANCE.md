@@ -108,8 +108,8 @@ MAFF land. The only coordinates typed in by hand are the three city label points
 label points (Ezo, Ryūkyū) in 22. Rekihaku confirmed on 2026-11-30 that the site, with its data files, may be published
 (see "Rekihaku terms" below). Public since 2026-12-02 at https://bakumatsu.archivalatlas.org: the page and its data
 files on Cloudflare Pages (project `bakumatsu`), the two `.pmtiles` files on Cloudflare R2 (bucket `archivalatlas-tiles`,
-under `bakumatsu/`, served at `tiles.archivalatlas.org`). Nothing Rekihaku-derived is on GitHub. The URL goes to Rekihaku
-(第15条) in reply to the 2026-11-30 thread; the owner sends it.
+under `bakumatsu/`, served at `tiles.archivalatlas.org`). Nothing Rekihaku-derived is on GitHub. The owner sent Rekihaku
+the URL (第15条) on 2026-12-02, in reply to the 2026-11-30 thread.
 
 ## Software
 

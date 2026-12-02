@@ -121,8 +121,7 @@ tax-exempt").
 
 - [x] The accuracy pass below is done; the owner approved five wording fixes on 2026-12-02 (NOTES, "Launch").
 - [x] Remove the Access application (2026-12-02). Both addresses serve page and data without a login.
-- [ ] Email Rekihaku the URL (第15条), replying to the 2026-11-30 thread. The owner sends it; a Japanese draft was
-      written in the 2026-12-02 session.
+- [x] Email Rekihaku the URL (第15条), replying to the 2026-11-30 thread. Sent by the owner on 2026-12-02.
 - [x] Add the URL to README and the repo description.
 - [x] Record the launch in NOTES and PROVENANCE (date, URL, hosting).
 - [x] `og:image`: `web/japan/og.jpg`, a 1200×630 headless-Chromium screenshot of the live site at `#map=6.4/35.3/136.6`
