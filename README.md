@@ -3,7 +3,9 @@
 Who held each village in Japan on **Keiō 4, 1st month, 1st day (慶応4年1月1日), which is 25 January 1868**, and how much rice it was assessed at
 (kokudaka). The map is built bottom-up from contemporary state records of about 66,500 villages and their individual lords.
 
-## Status (2026-11-30)
+**Live map: https://bakumatsu.archivalatlas.org** (English / 日本語)
+
+## Status (2026-12-02)
 
 | Piece | State |
 |---|---|
@@ -15,7 +17,7 @@ Who held each village in Japan on **Keiō 4, 1st month, 1st day (慶応4年1月1
 | National holder check | 97.7% of 27,683 villages agree with the 「幕末の知行」 tables in jawiki district articles |
 | Musashi static render | `renders/musashi_v4.png` / `.svg`. Retired from the pipeline 2026-12-01 (scripts kept, see [PIPELINE](docs/PIPELINE.md#region-stages-musashi-so-far-retired-2026-12-01)) |
 | Musashi web demo | Retired 2026-12-01: the national map contains all of it. `web/musashi/` and a private Artifact remain |
-| National web map | `web/japan/`: built, previewed locally, not yet hosted. Rekihaku has agreed to public release (2026-11-30). See [PIPELINE](docs/PIPELINE.md#national-web-map) |
+| National web map | `web/japan/`: public since 2026-12-02 at https://bakumatsu.archivalatlas.org (Cloudflare Pages + R2; deploy with `scripts/deploy.sh`, see [HANDOFF](docs/HANDOFF.md)). Rekihaku agreed to public release on 2026-11-30. See [PIPELINE](docs/PIPELINE.md#national-web-map) |
 
 ## Documentation
 

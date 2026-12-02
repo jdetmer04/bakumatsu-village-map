@@ -53,3 +53,4 @@ web/*/fonts/
 **/search.json
 **/*.xlsx
 .wrangler/
+web/*/og.jpg

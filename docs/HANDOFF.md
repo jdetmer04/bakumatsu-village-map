@@ -119,11 +119,18 @@ tax-exempt").
 
 ### Step 5: launch
 
-- [ ] The accuracy pass below is done (or consciously deferred).
-- [ ] Remove the Access application. Check the site in a private window.
-- [ ] Email Rekihaku the URL (第15条), replying to the 2026-11-30 thread.
-- [ ] Add the URL to README and the repo description.
-- [ ] Record the launch in NOTES and PROVENANCE (date, URL, hosting).
+- [x] The accuracy pass below is done; the owner approved five wording fixes on 2026-12-02 (NOTES, "Launch").
+- [x] Remove the Access application (2026-12-02). Both addresses serve page and data without a login.
+- [ ] Email Rekihaku the URL (第15条), replying to the 2026-11-30 thread. The owner sends it; a Japanese draft was
+      written in the 2026-12-02 session.
+- [x] Add the URL to README and the repo description.
+- [x] Record the launch in NOTES and PROVENANCE (date, URL, hosting).
+- [x] `og:image`: `web/japan/og.jpg`, a 1200×630 headless-Chromium screenshot of the live site at `#map=6.4/35.3/136.6`
+      (Playwright's chromium in `~/.cache/ms-playwright`, `--use-angle=swiftshader`, `--virtual-time-budget=30000`, window
+      1200×800 cropped to 630). Untracked like the other build outputs; `deploy.sh` ships it.
+
+After a deploy, the custom domain can keep serving the previous copy of a path for up to the 5-minute cache time (seen on
+2026-12-02 for `/` and `/og.jpg`); the per-deploy `*.bakumatsu.pages.dev` address shows the new one at once.
 
 ## Accuracy pass (done 2026-12-01; the owner reviews the wording before launch)
 

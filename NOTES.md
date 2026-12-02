@@ -380,3 +380,19 @@ the map style loaded (it threw, leaving the panel untranslated).
   3,603 rows, mostly later names the register uses (大泉 = 庄内, 豊津 = 小倉, 斗南, 亀岡 = 亀山). English already showed
   the domain the map uses.
 
+## Launch (2026-12-02)
+
+Public at https://bakumatsu.archivalatlas.org (Cloudflare Pages for the page and data files, R2 behind
+`tiles.archivalatlas.org` for the tiles; setup and traps in docs/HANDOFF.md). Before launch it was locked with
+Cloudflare Access; desktop checks (tiles 206 with CORS, 古志村 = 3,025 koku, 吉田村 = 1,603 koku including 29
+tax-exempt) and the owner's phone checklist both passed.
+
+Owner-approved wording fixes to "About this map", made just before launch:
+1. The English text named the register in Japanese script; it is now *Kyūdaka Kyūryō Torishirabechō* (so is the
+   search-engine description).
+2. "Mutsu and Dewa were split … at the end of 1868" was wrong in Western dates: the split was in the 12th month of
+   Meiji 1, i.e. January 1869. The Japanese 「同年末」 is right in the old calendar and stays.
+3. "Hover over one to see the original" is hidden on devices without hover (phones), rather than reworded.
+4. The Japanese text gained two caveats the English had: villages sharing one outline, and uncertain lords marked.
+5. The lord on the date: from the domain article where it gives the date, otherwise the lords' own articles (it
+   said only the latter).

@@ -26,7 +26,8 @@ $PY scripts/15_assemble_page.py web/japan --tiles-base "$TILES_BASE"
 
 # index.html from 15 is a fragment for the Artifact host; preview.html is the full document
 cp web/japan/preview.html "$stage/index.html"
-cp -r web/japan/details web/japan/fonts web/japan/entities.json web/japan/meta.json web/japan/search.json "$stage/"
+cp -r web/japan/details web/japan/fonts web/japan/entities.json web/japan/meta.json web/japan/search.json web/japan/og.jpg "$stage/"
+# og.jpg is the link-preview image (1200x630 screenshot of the live site; see docs/HANDOFF.md)
 # Data files change on every rebuild: revalidate them (a stale meta.json was seen on 2026-12-01). Fonts never change.
 cat > "$stage/_headers" <<'EOF'
 /

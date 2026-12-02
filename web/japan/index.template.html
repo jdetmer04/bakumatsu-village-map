@@ -1,8 +1,13 @@
 <title>Japan Village Holdings 1868</title>
-<meta name="description" content="Who held each of Japan's 66,581 villages on 25 January 1868, and its assessed rice yield (kokudaka): shogunate, 263 domains, 3,517 bannermen, temples and shrines. Bilingual English/Japanese map built from the 旧高旧領取調帳.">
+<meta name="description" content="Who held each of Japan's 66,581 villages on 25 January 1868, and its assessed rice yield (kokudaka): shogunate, 263 domains, 3,517 bannermen, temples and shrines. Bilingual English/Japanese map built from the Kyūdaka Kyūryō Torishirabechō register.">
 <meta property="og:title" content="Japan Village Holdings 1868">
 <meta property="og:description" content="Who held each village in Japan at the start of 1868, and its kokudaka: an explorable map of 66,581 villages.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bakumatsu.archivalatlas.org/">
+<meta property="og:image" content="https://bakumatsu.archivalatlas.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f4c6e'/%3E%3Cpath d='M6 24h20M9 24V15l7-6 7 6v9M13 24v-5h6v5' stroke='%23f3f1ea' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +84,7 @@ details.about summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 details.about { font-size: 12.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 details.about p { margin: 8px 0; }
 details.about a { color: var(--ai); }
+@media not (hover: hover) { .hover-only { display: none; } }
 .credit { font-size: 11px; color: var(--muted); line-height: 1.5; }
 .zoomhint { position: absolute; z-index: 3; left: calc(var(--panel-w) + 16px); top: calc(14px + env(safe-area-inset-top, 0px)); background: rgb(36 30 22 / .82); color: #f3ecdc;
   font-size: 12.5px; padding: 6px 12px; border-radius: 999px; pointer-events: none; transition: opacity .2s; }
@@ -153,14 +159,14 @@ details.about a { color: var(--ai); }
       outside: "Land outside the register (city cores, Ezo, Ryūkyū)",
       empty: "Zoom in and click any village to see every holder and its share of the rice assessment. Click a castle or a holder to light up all of its land. Each domain has its own shade; neighbouring domains never share one.",
       aboutHead: "About this map",
-      about: `<p><b>Source.</b> Holders and kokudaka come from the 旧高旧領取調帳, a list of every village with its former holder and assessment, compiled by the Meiji government in its first years. It survives only in manuscript copies; the edition by Kimura Motoi is the basis of the Rekihaku database used here. Honda's late-Edo village dataset (CODH) matches each record to a village and corrects the holders back to the start of Keiō 4 (25 January 1868) from other references. That date is his reconstruction: his main documentation gives Keiō 4, one note gives Keiō 3, and he cautions that villages with unclear records may contain errors.</p>
+      about: `<p><b>Source.</b> Holders and kokudaka come from the <i>Kyūdaka Kyūryō Torishirabechō</i> (register of former assessments and former holders), a list of every village with its former holder and assessment, compiled by the Meiji government in its first years. It survives only in manuscript copies; the edition by Kimura Motoi is the basis of the Rekihaku database used here. Honda's late-Edo village dataset (CODH) matches each record to a village and corrects the holders back to the start of Keiō 4 (25 January 1868) from other references. That date is his reconstruction: his main documentation gives Keiō 4, one note gives Keiō 3, and he cautions that villages with unclear records may contain errors.</p>
 <p><b>Deliberate exceptions</b> (Honda's). Kokura and Hamada are shown with their former lands, although Chōshū had occupied Kokura's Kiku district and Hamada's home territory in the war of 1866. Shishido, abolished after the Tengu revolt and restored during the Boshin War, is shown with its former lands. Shirakawa is shown without a lord, as a transfer of lords had not yet taken place.</p>
 <p><b>Kokudaka</b> is the official assessment of a village's yield, measured in koku (about 180 litres of rice); it set taxes and rank. A village's total includes tax-exempt plots (mostly temple and shrine land), which are listed separately and not counted as holders. Hatamoto and temples are shown individually.</p>
 <p><b>How far to trust it.</b> Japanese Wikipedia's district articles list each village's holders, mostly from the same register. Of the 27,683 villages that can be matched (42% of all), 97.7% have the same holders as this map. Most of the other 2.3% are villages where Honda's reconstruction departs from the register as written, which Wikipedia follows, or where Wikipedia departs from the register; about 100 are unexplained. Because both sides rest on the register, this checks how the data was processed here. It cannot catch errors in the register or in Honda's corrections. Corrections are welcome: <a href="https://github.com/jdetmer04/bakumatsu-village-map/issues" target="_blank" rel="noopener">report an issue</a>. Methods and known issues are in the <a href="https://github.com/jdetmer04/bakumatsu-village-map/blob/main/NOTES.md" target="_blank" rel="noopener">project notes</a>.</p>
 <p>Village outlines are 2015 agricultural-settlement boundaries (MAFF) grouped into historical villages. Rivers, coasts and reclaimed land are modern. Where several villages share one outline, they could not be separated at that resolution. City cores (Edo, Ōsaka, Kyōto) had no farm settlements in 2015 and are not in the register; they are drawn as plain land, as are Ezo (Hokkaidō) and Ryūkyū. No border is drawn by hand.</p>
-<p>Provinces are those of January 1868. Mutsu and Dewa were split into seven provinces at the end of 1868; those later names are shown smaller inside them.</p>
-<p>Domains are coloured by status: tozama ("outside" lords) in ochres and olives, fudai (hereditary Tokugawa vassals) in blues, shinpan (Tokugawa relatives) in golds. Castle labels give the ruling house, status and official assessment (omotedaka) from the Japanese Wikipedia articles linked by CODH. The lord on 25 January 1868 was worked out from the lords' own articles; where that was uncertain it is marked.</p>
-<p><b>Names.</b> Village names are romanised from the kana readings in the source. Domain and district names come from readings in their Wikipedia articles. Names marked <span class="approx">≈</span> (bannermen, temples, shrines, lords) were read from the kanji by a language model or by machine. Readings of personal and temple names are often ambiguous, so treat these as approximate. Hover over one to see the original.</p>`,
+<p>Provinces are those of January 1868. Mutsu and Dewa were split into seven provinces in January 1869 (12th month of Meiji 1); those later names are shown smaller inside them.</p>
+<p>Domains are coloured by status: tozama ("outside" lords) in ochres and olives, fudai (hereditary Tokugawa vassals) in blues, shinpan (Tokugawa relatives) in golds. Castle labels give the ruling house, status and official assessment (omotedaka) from the Japanese Wikipedia articles linked by CODH. The lord on 25 January 1868 comes from the domain article where it gives the date, otherwise from the lords' own articles; where that was uncertain it is marked.</p>
+<p><b>Names.</b> Village names are romanised from the kana readings in the source. Domain and district names come from readings in their Wikipedia articles. Names marked <span class="approx">≈</span> (bannermen, temples, shrines, lords) were read from the kanji by a language model or by machine. Readings of personal and temple names are often ambiguous, so treat these as approximate.<span class="hover-only"> Hover over one to see the original.</span></p>`,
       sources: "Sources: ", terms: "Village outlines: CC BY-SA 4.0. Holders and kokudaka: Rekihaku database, non-commercial use only.", zoomhint: "Zoom in to see individual villages",
       loading: "Loading holder records…", noRec: "No holder records for this outline.",
       shared: (n) => `${n} villages in one outline`,
@@ -195,9 +201,9 @@ details.about a { color: var(--ai); }
 <p><b>意図的な例外</b>（本田氏による）　小倉藩・浜田藩は、第二次長州征伐で企救郡・本領を長州藩に占領されているが元の領分で示す。宍戸藩は天狗党の乱で改易、戊辰戦争中に復興したが元の領分で示す。白河藩は転封が未了のため無主とする。</p>
 <p><b>石高</b>　村の石高には除地（主に寺社地）を含む。除地は一覧に別記し、領主には数えない。旗本・寺社は個別に表示。</p>
 <p><b>信頼性</b>　日本語版Wikipediaの郡記事にある「幕末の知行」表（主に同じ取調帳にもとづく）と照合できる27,683村（全村の42%）のうち、97.7%で領主が一致する。残る2.3%の多くは、本田氏の復元が取調帳の記載と異なり、Wikipediaが取調帳に従う村か、Wikipediaが取調帳と異なる村で、原因不明は約100村。双方とも取調帳にもとづくため、これは加工の検証であり、取調帳や本田氏の補正の誤りは検出できない。誤りのご指摘は<a href="https://github.com/jdetmer04/bakumatsu-village-map/issues" target="_blank" rel="noopener">GitHubのissue</a>へ。方法と既知の問題は<a href="https://github.com/jdetmer04/bakumatsu-village-map/blob/main/NOTES.md" target="_blank" rel="noopener">NOTES</a>（英語）に記す。</p>
-<p>村の範囲は2015年農林業センサスの農業集落境界（農林水産省）を村単位にまとめたもの。河川・海岸線・埋立地は現代のもの。江戸・大坂・京の中心部は農業集落がなく取調帳にも載らないため、蝦夷地・琉球と同じく無地で示す。境界を手で描くことはしていない。</p>
+<p>村の範囲は2015年農林業センサスの農業集落境界（農林水産省）を村単位にまとめたもの。河川・海岸線・埋立地は現代のもの。複数の村が一つの範囲を共有する所は、この精度では分けられなかったもの。江戸・大坂・京の中心部は農業集落がなく取調帳にも載らないため、蝦夷地・琉球と同じく無地で示す。境界を手で描くことはしていない。</p>
 <p>国は慶応4年正月時点のもの。陸奥・出羽は同年末に七国に分割されたが、その国名は小さく併記する。</p>
-<p>藩の色は外様（黄土・オリーブ系）、譜代（青系）、親藩（金色系）。城の注記（家・区分・表高）はCODHがリンクする日本語版Wikipediaの藩記事、慶応4年正月の藩主は各藩主の記事による。</p>`,
+<p>藩の色は外様（黄土・オリーブ系）、譜代（青系）、親藩（金色系）。城の注記（家・区分・表高）はCODHがリンクする日本語版Wikipediaの藩記事、慶応4年正月の藩主は藩記事に日付があればそれにより、なければ各藩主の記事による。不確実なものは「不確実」と記す。</p>`,
       sources: "出典：", terms: "村域：CC BY-SA 4.0。領主・石高：国立歴史民俗博物館データベース（非営利利用に限る）。", zoomhint: "拡大すると村ごとに表示",
       loading: "読み込み中…", noRec: "この範囲には領主の記録がありません。",
       shared: (n) => `${n}村が同じ範囲`,
