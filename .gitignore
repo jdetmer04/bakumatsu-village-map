@@ -52,3 +52,4 @@ web/*/fonts/
 **/meta.json
 **/search.json
 **/*.xlsx
+.wrangler/

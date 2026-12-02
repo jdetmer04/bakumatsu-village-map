@@ -11,7 +11,10 @@ and the steps to a live site in order: who does each step, what "done" looks lik
   `/preview.html`). It passed a pipeline review on 2026-12-01 (NOTES, "Pipeline review"): 41 zeroed records in 出雲
   restored, map layers now always rebuilt, and tax-exempt koku included and labelled everywhere.
 - **Musashi demo:** retired; the national map contains all of it.
-- **Not hosted anywhere yet.** Phone layout not checked yet.
+- **Hosted behind a lock (2026-12-02):** https://bakumatsu.archivalatlas.org, behind Cloudflare Access (owner's email,
+  one-time PIN). Steps 1–4 below are done: desktop checks passed, and the owner went through the phone checklist
+  on 2026-12-02 with no problems.
+  Redeploy with `scripts/deploy.sh` (add `--tiles` after a rebuild changes the `.pmtiles` files).
 
 ## Rules that must hold (from Rekihaku's reply of 2026-11-30; PROVENANCE, "Rekihaku terms")
 
@@ -37,6 +40,22 @@ on **R2** (file storage). Both have free tiers far above this site's size (detai
 map.<your-domain>    Cloudflare Pages   page, details/, entities.json, meta.json, search.json, fonts/   (~850 files, 25 MB)
 tiles.<your-domain>  Cloudflare R2      japan.pmtiles, relief.pmtiles                                   (2 files, 290 MB)
 ```
+
+### What was actually set up (2026-12-02)
+
+- **Domain** `archivalatlas.org`, an umbrella for several future projects: each gets its own subdomain.
+- **R2 bucket `archivalatlas-tiles`**, shared between projects; this map's files are under `bakumatsu/`
+  (`https://tiles.archivalatlas.org/bakumatsu/japan.pmtiles`). CORS allows `https://bakumatsu.archivalatlas.org` and
+  `http://localhost:8766`. The minimum TLS version is 1.2.
+- **Pages project `bakumatsu`** (also reachable at `bakumatsu.pages.dev`), custom domain `bakumatsu.archivalatlas.org`
+  via a proxied CNAME to `bakumatsu.pages.dev`.
+- **Access application** covering `bakumatsu.archivalatlas.org`, `bakumatsu.pages.dev` and `*.bakumatsu.pages.dev`.
+  The hostnames must be *public* hostnames; the "private hostnames" section is for WARP and gates nothing on the web.
+- **Traps:** wrangler 4.170's `pages project create` tries to set up a Workers project instead, so the Pages project
+  was created through the API (`POST /accounts/<id>/pages/projects`). Wrangler's OAuth login cannot manage Access or
+  DNS (dashboard only). A brand-new domain looked up before the registry published it gets cached as "does not
+  exist" for up to an hour (the home router did this), and the browser pane then blocks the tile host.
+- Cloudflare adds its Web Analytics beacon (`static.cloudflareinsights.com`) to the page; it sets no cookies.
 
 ### Step 1: the owner (needs your accounts and payment details, so Claude can't do it)
 
